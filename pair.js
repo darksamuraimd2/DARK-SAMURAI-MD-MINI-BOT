@@ -33,7 +33,7 @@ const BOT_NAME_FANCY = 'SAMURAI XMD';
 const config = {
   AUTO_VIEW_STATUS: 'true',
   AUTO_LIKE_STATUS: 'true',
-  AUTO_RECORDING: 'false',
+  AUTO_RECORDING: 'true',
   AUTO_LIKE_EMOJI: ['🩷','🧡','💛','💚','💙','🩵','💜','🤎','🖤','🩶','❤️'],
   PREFIX: '.',
   MAX_RETRIES: 3,
@@ -45,9 +45,9 @@ const config = {
   CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vb7VAdMA89MnKwKXN92W',
   BOT_NAME: 'KAVIYA MD MINI BOT',
   BOT_VERSION: 'v1.0.0',
-  OWNER_NAME: 'KAVIYA',
+  OWNER_NAME: 'Kavinda Dhananjaya',
   IMAGE_PATH: 'https://i.ibb.co/8L0XDHPY/IMG-20260130-WA0036.jpg',
-  BOT_FOOTER: 'KAVIYA </>',
+  BOT_FOOTER: '*ᴅᴇᴠᴇʟᴏᴘᴇᴅ ʙʏ ᴋᴀᴠɪɴᴅᴀ ᴅʜᴀɴᴀɴᴊᴀʏᴀ </>*💫',
   BUTTON_IMAGES: { ALIVE: 'https://i.ibb.co/8L0XDHPY/IMG-20260130-WA0036.jpg' }
 };
 
@@ -566,7 +566,7 @@ case 'pair': {
 
     if (!number) {
         return await socket.sendMessage(sender, {
-            text: '*📌 Usage:* .pair +9476066XXXX'
+            text: '*📌 මෙහෙම ගහපන්:* .pair +9476066XXXX'
         }, { quoted: msg });
     }
 
@@ -830,6 +830,8 @@ case 'ochr': {
 
 // ==================== STATUS SAVE COMMAND ====================
 case 'දාපන්':
+case 'ඔනි':
+case 'oni':
 case '.save':
 case 'ඔන':
 case 'save': {
@@ -925,7 +927,7 @@ case 'alive': {
     const text = `
 *╭━━━━${botName}━━━━➤*
 *┣━➤ 🌟 \`Status\`   ┆ Online*
-*┣━➤ 👑 \`Owner\`    ┆ ${config.OWNER_NAME || 'KAVIYA'}*
+*┣━➤ 👑 \`Owner\`    ┆ ${config.OWNER_NAME || 'KAVINDA DHANANJAYA'}*
 *┣━➤ 🧭 \`Uptime\`   ┆ ${hours}h ${minutes}m ${seconds}s*
 *┣━➤ ☁️ \`Platform\` ┆ ${process.env.PLATFORM || 'Heroku'}*
 *┣━➤ 🔗 \`Prefix\`   ┆ ${config.PREFIX}*
@@ -1466,8 +1468,8 @@ case 'menu': {
     const text = `
 *╭━━━❮❮ ℹ️ ❖❮ 🧚SAMURAI XMD 🧚 ❯❖ = { 𝐨𝐰𝐧𝐞𝐫 }ℹ️ ❯❯━━━➤*
 *┣━➤ 🧑‍💻 \`𝐍𝐚𝐦𝐞\` ┆ ${title}*
-*┣━➤ 👑 \`𝐎𝐰𝐧𝐞𝐫\` ┆ ${config.OWNER_NAME || 'SAMURAI'}*
-*┣━➤ ⚙ \`𝐕𝐞𝐫𝐬𝐢𝐨𝐧\` ┆ ${config.BOT_VERSION || '𝐕 2.0.0'}*
+*┣━➤ 👑 \`𝐎𝐰𝐧𝐞𝐫\` ┆ ${config.OWNER_NAME || 'KAVINDA DHANANJAYA'}*
+*┣━➤ ⚙ \`𝐕𝐞𝐫𝐬𝐢𝐨𝐧\` ┆ ${config.BOT_VERSION || 'BETA-𝐕 1.0.0'}*
 *┣━➤ 🧩 \`𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦\` ┆ ${process.env.PLATFORM || 'Heroku'}*
 *┣━➤ 🧭 \`𝐔𝐩𝐭𝐢𝐦𝐞\` ┆ ${hours}h ${minutes}m ${seconds}s*
 *╰━━━━━━━━━━━━━━━━━━➤*
@@ -1711,7 +1713,7 @@ case 'tools': {
 case 'owner': {
     const owner1 = {
         number: '+94728567184',
-        name: 'SAMURAI XMD',
+        name: 'KAVIYA SAMURAI OWNER',
         org: 'OWNER & FUNDER ⚜'
     };
 
