@@ -13,9 +13,7 @@ module.exports = {
     OTP_EXPIRY: 300000,
     NEWS_JSON_URL: '',
     BOT_NAME: 'KAVIYA MD MINI BOT Ｖ1',
-    OWNER_NAME: 'NIKILA KESHARA',
-    OWNER_NUMBER: '94761527735,94765849446',
+    OWNER_NAME: 'KAVINDA DHANANJAYA',
+    OWNER_NUMBER: '94728567184,94741378096',
     BOT_VERSION: '1.0.0',
-    BOT_FOOTER: '>  KAVIYA MD MINI BOT',
-    CHANNEL_LINK: 'https://whatsapp.com/channel/0029Vb6DWa2FnSzANppXMb1u',
-};
+    BOT_FOOTER: '>  *ᴅᴇᴠᴇʟᴏᴘᴇᴅ ʙʏ ᴋᴀᴠɪɴᴅᴀ ᴅʜᴀɴᴀɴᴊᴀʏᴀ💫*
