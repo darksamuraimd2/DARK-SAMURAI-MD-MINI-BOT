@@ -1491,6 +1491,7 @@ case 'menu': {
       { buttonId: `${config.PREFIX}downlord`, buttonText: { displayText: "📥 DOWNLORD" }, type: 1 },
       { buttonId: `${config.PREFIX}tools`, buttonText: { displayText: "🔧 TOOLS" }, type: 1 },
       { buttonId: `${config.PREFIX}group`, buttonText: { displayText: "🫂 GROUP" }, type: 1 },
+      { buttonId: `${config.PREFIX}movie`, buttonText: { displayText: "🎥 MOVIE CMD" }, type: 1 },
       { buttonId: `${config.PREFIX}allmenu`, buttonText: { displayText: "📑 ALL MENU" }, type: 1 },
       { buttonId: `${config.PREFIX}owner`, buttonText: { displayText: "😼 OWNER" }, type: 1 }
     ];
@@ -1666,6 +1667,72 @@ case 'allmenu': {
   }
   break;
 }
+
+//=====================MOVIE CMD==========================
+
+case 'movie': {
+  try { await socket.sendMessage(sender, { react: { text: "🎥", key: msg.key } }); } catch(e){}
+
+  try {
+    let userCfg = {};
+    try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
+    const title = userCfg.botName || '𝐒𝐀𝐌𝐔𝐑𝐀𝐈 MINI';
+
+    const shonux = {
+        key: {
+            remoteJid: "status@broadcast",
+            participant: "0@s.whatsapp.net",
+            fromMe: false,
+            id: "META_AI_FAKE_ID_CREATIVE"
+        },
+        message: {
+            contactMessage: {
+                displayName: title,
+                vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD`
+            }
+        }
+    };
+
+    const text = `
+╔═══ 🎬 MOVIE DOWNLOAD MENU ═══╗
+┃
+┃ 🎥 Command: .moviedl
+┃
+┃ 📌 Description:
+┃    Movie search කරලා download
+┃    link එක ලබා ගන්න.
+┃
+┃ 🧾 Usage:
+┃    .moviedl <movie name>
+┃
+┃ 💡 Example:
+┃    .moviedl Avatar
+┃    .moviedl John Wick
+┃
+┃ ⚡ Features:
+┃    • Fast movie search
+┃    • Direct download links
+┃    • HD / Full HD options
+┃
+╚══════════════════════════════╝
+> POWERED BY PROGRAMMER KING KAVIYA `.trim();
+
+    const buttons = [
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "🔙 MAIN MENU" }, type: 1 }
+    ];
+
+    await socket.sendMessage(sender, {
+      text,
+      footer: "🎥 MOVIE COMMANDS",
+      buttons
+    }, { quoted: shonux });
+
+  } catch (err) {
+    console.error('downlord command error:', err);
+    try { await socket.sendMessage(sender, { text: '❌ Failed to show movie menu.' }, { quoted: msg }); } catch(e){}
+  }
+  break;
+  }
 
           
 // ==================== DOWNLOAD MENU ====================
@@ -1920,6 +1987,106 @@ case 'unfollow': {
   }
   break;
 }
+
+//====================== MOVIE CASE ===============================
+
+
+case "moviedl": {
+
+const axios = require("axios");
+const NodeCache = require("node-cache");
+const fs = require("fs");
+
+const movieCache = new NodeCache({ stdTTL: 100, checkperiod: 120 });
+
+// read admin list
+const adminData = JSON.parse(fs.readFileSync("./admin.json"));
+const ADMINS = adminData.admins || [];
+
+// sender number
+const sender = m.sender.replace(/[^0-9]/g, "");
+
+// admin check
+if (!ADMINS.includes(sender)) {
+
+let payMsg = `
+╔══════════════════════════╗
+   🎬 PREMIUM MOVIE ACCESS
+╚══════════════════════════╝
+
+❌ Access Denied
+
+This command is only available for
+BOT ADMIN USERS.
+
+💎 Become an Admin Today
+
+Price : Rs.100 Only
+
+📲 Send Payment To
+94728567184
+
+After payment send screenshot
+to the owner to activate access.
+
+━━━━━━━━━━━━━━━━━━
+👑 PROGRAMMER KING KAVIYA
+`;
+
+return reply(payMsg);
+}
+
+if (!q) return reply("❗ Give a movie name.");
+
+try {
+
+const query = q.trim().toLowerCase();
+
+let cached = movieCache.get(query);
+
+if (!cached) {
+
+const apiUrl = `https://pupil-eta.vercel.app/search?q=${encodeURIComponent(query)}`;
+
+const response = await axios.get(apiUrl);
+
+cached = response.data;
+
+if (!cached || !cached.status || !cached.result) {
+return reply("❌ No movies found.");
+}
+
+movieCache.set(query, cached);
+}
+
+const movies = cached.result;
+
+let txt = `
+╔══════════════════════╗
+      🎬 MOVIE RESULTS
+╚══════════════════════╝
+
+`;
+
+movies.slice(0,10).forEach((v,i)=>{
+txt += `*${i+1}* • ${v.title}\n`;
+});
+
+txt += `\nReply with the movie number to download.`;
+
+await conn.sendMessage(from,{
+image:{ url: bot.logo },
+caption: txt
+},{ quoted:m });
+
+} catch(e){
+console.log(e);
+reply("❌ Error fetching movies.");
+}
+
+}
+break;
+  }
 
 // ==================== TIKTOK DOWNLOAD COMMAND ====================
 case 'tiktok':
