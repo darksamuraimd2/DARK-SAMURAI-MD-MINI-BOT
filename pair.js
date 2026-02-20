@@ -891,80 +891,6 @@ case 'save': {
   break;
 }
 
-// ==================== ALIVE COMMAND ====================
-case 'alive': {
-  try {
-    const chatId = msg.key.remoteJid;
-    const sender = msg.key.participant || msg.key.remoteJid;
-    const number = sender?.split('@')[0];
-    const botName = config.BOT_NAME || 'SAMURAI XMD';
-
-    const metaQuote = {
-      key: {
-        remoteJid: "status@broadcast",
-        participant: "0@s.whatsapp.net",
-        fromMe: false,
-        id: "META_AI_ALIVE"
-      },
-      message: {
-        contactMessage: {
-          displayName: botName,
-          vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${botName};;;;\nFN:${botName}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+13135550002\nEND:VCARD`
-        }
-      }
-    };
-
-    if (!global.socketCreationTime) global.socketCreationTime = new Map();
-
-    const startTime = global.socketCreationTime.get(chatId) || global.socketCreationTime.get(number) || Date.now();
-    global.socketCreationTime.set(chatId, startTime);
-
-    const uptime = Math.floor((Date.now() - startTime) / 1000);
-    const hours = Math.floor(uptime / 3600);
-    const minutes = Math.floor((uptime % 3600) / 60);
-    const seconds = uptime % 60;
-
-    const text = `
-╔══════════════════════╗*
-║ ✨  = convertYouTubeLink(q.trim());
-        if (extractYouTubeId(q.trim())) {
-            videoUrl = maybeLink;
-        } else {
-            const searchUrl = `https://movanest.xyz/v2/ytsearch?query=${encodeURIComponent(q.trim())}`;
-            const searchRes = await axios.get(searchUrl, { 
-                timeout: 30000,
-                headers: {
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-                }
-            }).then(r => r.data).catch(e => null);
-            if (!searchRes || !searchRes.status) {
-                await socket.sendMessage(sender, { text: '*`Search API error or no response`*' }, { quoted: botMention });
-                break;
-            }
-            const videos = (searchRes.results || []).filter(r => r.type === 'video');
-            const first = videos[0];
-            if (!first) {
-                await socket.sendMessage(sender, { text: '*`No video results found for that title`*' }, { quoted: botMention });
-                break;
-            }
-            videoUrl = first.url;
-        }
-        const apiUrl = `https://movanest.xyz/v2/ytmp4?url=${encodeURIComponent(videoUrl)}`;
-        const apiRes = await axios.get(apiUrl, { 
-            timeout: 30000,
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-            }
-        }).then(r => r.data).catch(e => null);
-        console.log('API Response:', apiRes);
-        if (!apiRes || !apiRes.status || !apiRes.results?.download?.url) {
-            await socket.sendMessage(sender, { text: '*`MP4 API returned no download link. Try a different video or check logs.`*' }, { quoted: botMention });
-            break;
-        }
-        const downloadUrl = apiRes.results.download.url;
-        const title = apiRes.results.metadata.title || 'Unknown title';
-        const thumb = apiRes.results.metadata.thumbnail || null;
-
 
 
   // ==================== ALIVE COMMAND ====================
@@ -1565,6 +1491,7 @@ case 'menu': {
       { buttonId: `${config.PREFIX}downlord`, buttonText: { displayText: "📥 DOWNLORD" }, type: 1 },
       { buttonId: `${config.PREFIX}tools`, buttonText: { displayText: "🔧 TOOLS" }, type: 1 },
       { buttonId: `${config.PREFIX}group`, buttonText: { displayText: "🫂 GROUP" }, type: 1 },
+      { buttonId: `${config.PREFIX}allmenu`, buttonText: { displayText: "📑 ALL MENU" }, type: 1 },
       { buttonId: `${config.PREFIX}owner`, buttonText: { displayText: "😼 OWNER" }, type: 1 }
     ];
 
@@ -1647,6 +1574,100 @@ case 'main': {
   break;
 }
 
+//=====================ALL MENU==========================
+
+case 'allmenu': {
+  try { await socket.sendMessage(sender, { react: { text: "📑", key: msg.key } }); } catch(e){}
+
+  try {
+    let userCfg = {};
+    try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
+    const title = userCfg.botName || '𝐒𝐀𝐌𝐔𝐑𝐀𝐈 MINI';
+
+    const shonux = {
+        key: {
+            remoteJid: "status@broadcast",
+            participant: "0@s.whatsapp.net",
+            fromMe: false,
+            id: "META_AI_FAKE_ID_CREATIVE"
+        },
+        message: {
+            contactMessage: {
+                displayName: title,
+                vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD`
+            }
+        }
+    };
+
+    const text = `
+╔═══════════════════════════╗
+      ⚔️  𝐒𝐀𝐌𝐔𝐑𝐀𝐈 𝐗𝐌𝐃  ⚔️
+╚═══════════════════════════╝
+
+╭━━━〔 🌸 𝗠𝗔𝗜𝗡 𝗖𝗢𝗠𝗠𝗔𝗡𝗗𝗦 〕━━━⬣
+┃ 🏠 .menu  – Main Menu
+┃ 📜 .main  – Command List
+┃ ⚡ .ping  – Bot Speed
+┃ 💚 .alive – Bot Status
+┃ 🔗 .pair  – Pairing Code
+╰━━━━━━━━━━━━━━━━━━⬣
+
+╭━━━〔 🎵 𝗗𝗢𝗪𝗡𝗟𝗢𝗔𝗗𝗘𝗥 〕━━━⬣
+┃ 🎶 .song     – YouTube MP3
+┃ 🎥 .video    – YouTube MP4
+┃ 📘 .fb       – Facebook Video
+┃ 🎬 .tiktok   – TikTok No WM
+┃ ⚡ .tt       – TikTok Short
+┃ 🔞 .xnxx     – Adult Video
+╰━━━━━━━━━━━━━━━━━━⬣
+
+╭━━━〔 👥 𝗚𝗥𝗢𝗨𝗣 & 𝗔𝗗𝗠𝗜𝗡 〕━━━⬣
+┃ 📢 .tagall   – Mention All
+┃ 🆔 .gjid     – Group JID List
+┃ 👑 .admins   – Admin List
+┃ ➕ .add      – Add Admin
+┃ ➖ .deladd   – Remove Admin
+╰━━━━━━━━━━━━━━━━━━⬣
+
+╭━━━〔 🛠️ 𝗧𝗢𝗢𝗟𝗦 & 𝗜𝗡𝗙𝗢 〕━━━⬣
+┃ 🧾 .jid       – Your JID
+┃ 🖼️ .getdp     – Get Profile Pic
+┃ 📡 .cid       – Channel Info
+┃ 💾 .save      – Save Status
+┃ 📰 .newslist  – Newsletter List
+┃ 🚫 .unfollow  – Unfollow Channel
+┃ 🗑️ .deleteme  – Delete Session
+╰━━━━━━━━━━━━━━━━━━⬣
+
+╭━━━〔 ⚙️ 𝗦𝗘𝗧𝗧𝗜𝗡𝗚𝗦 〕━━━⬣
+┃ 🖼️ .setlogo     – Set Logo
+┃ ✏️ .setbotname  – Change Bot Name
+┃ 📊 .showconfig  – Show Settings
+┃ 🔄 .resetconfig – Reset Settings
+╰━━━━━━━━━━━━━━━━━━⬣
+
+╔═══════════════════════════╗
+   ✨ 𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬 𝗞𝗔𝗩𝗜𝗬𝗔 𝗢𝗙𝗖 ✨
+╚═══════════════════════════╝`.trim();
+
+    const buttons = [
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "🔙 MAIN MENU" }, type: 1 }
+    ];
+
+    await socket.sendMessage(sender, {
+      text,
+      footer: "📑 ALL MENU",
+      buttons
+    }, { quoted: shonux });
+
+  } catch (err) {
+    console.error('downlord command error:', err);
+    try { await socket.sendMessage(sender, { text: '❌ Failed to show downlord menu.' }, { quoted: msg }); } catch(e){}
+  }
+  break;
+}
+
+          
 // ==================== DOWNLOAD MENU ====================
 case 'downlord': {
   try { await socket.sendMessage(sender, { react: { text: "📥", key: msg.key } }); } catch(e){}
