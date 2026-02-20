@@ -3,298 +3,1021 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ERA MD MINI BOT</title>
-
+<title>⚔️ DARK SAMURAI MD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
-
 <style>
-/* CSS ආරම්භය */
 :root {
-  --primary: #ff007b; /* මූලික පැහැය (Pink/Purple) */
-  --secondary: #00f2ff; /* දෙවන පැහැය (Cyan) */
-  --bg-dark: #0a0a0a; /* තද කළු පසුබිම */
+  --blood: #8b0000;
+  --crimson: #dc143c;
+  --ember: #ff4500;
+  --gold: #c9a84c;
+  --dim-gold: #7a6030;
+  --dark: #050505;
+  --panel: #0d0d0d;
+  --border: #1a1a1a;
+  --text: #e8d5b0;
+  --muted: #6b5a3e;
+  --glow-red: rgba(220,20,60,0.6);
+  --glow-gold: rgba(201,168,76,0.4);
 }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family: 'Poppins', sans-serif;
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  min-height: 100vh;
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  cursor: crosshair;
 }
 
-body{
-  height:100vh;
-  background-color: var(--bg-dark);
-  overflow:hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* ── SCANLINE + NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.07) 2px,
+    rgba(0,0,0,0.07) 4px
+  );
+  animation: scanFlicker 8s infinite;
 }
 
-/* Background Video */
-video.bg-video{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  z-index:-1;
-  opacity: 0.5; /* වීඩියෝවේ දීප්තිය අඩු කිරීමට */
+@keyframes scanFlicker {
+  0%,100%{ opacity:1 }
+  92%{ opacity:1 }
+  93%{ opacity:0.85 }
+  94%{ opacity:1 }
+  96%{ opacity:0.9 }
+  97%{ opacity:1 }
 }
 
-/* Main Box */
-.box{
-  width:360px;
-  padding:30px;
-  background: #111; /* Solid Background - No Glass Effect */
-  border: 2px solid var(--primary);
-  border-radius: 25px;
-  text-align:center;
-  position:relative;
-  box-shadow: 0 0 20px rgba(255, 0, 123, 0.4);
+/* ── BACKGROUND ── */
+.bg-scene {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden;
 }
 
-/* Logo Styling */
-.logo-img {
-  width: 90px;
-  height: 90px;
+.bg-gradient {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(139,0,0,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 100%, rgba(139,0,0,0.15) 0%, transparent 60%),
+    linear-gradient(180deg, #050505 0%, #0a0203 50%, #050505 100%);
+}
+
+/* Floating Kanji */
+.kanji-bg {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  opacity: 0.04;
+}
+
+.kanji-bg span {
+  position: absolute;
+  font-size: clamp(60px, 10vw, 140px);
+  color: var(--crimson);
+  font-family: serif;
+  animation: kanjiDrift linear infinite;
+  filter: blur(0.5px);
+}
+
+@keyframes kanjiDrift {
+  0%   { transform: translateY(110vh) rotate(-5deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-20vh) rotate(5deg); opacity: 0; }
+}
+
+/* Ember Particles */
+.embers {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.ember {
+  position: absolute;
+  bottom: -10px;
+  width: 3px; height: 3px;
   border-radius: 50%;
-  border: 3px solid var(--secondary);
-  margin-bottom: 15px;
-  padding: 5px;
-  box-shadow: 0 0 15px var(--secondary);
+  background: var(--ember);
+  animation: emberRise linear infinite;
+  box-shadow: 0 0 6px var(--ember), 0 0 12px rgba(255,69,0,0.5);
+}
+@keyframes emberRise {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(var(--dx, 40px)) scale(0); opacity: 0; }
 }
 
-.rgb-text{
-  font-size:24px;
-  font-weight:bold;
-  letter-spacing: 1px;
-  color: #fff;
-  text-shadow: 0 0 10px var(--primary);
+/* Vertical Lines */
+.vert-lines {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 79px,
+    rgba(139,0,0,0.06) 80px
+  );
+}
+
+/* ── INTRO OVERLAY ── */
+#intro {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: #000;
+  animation: introFade 0.8s ease 3.5s forwards;
+}
+
+@keyframes introFade {
+  to { opacity: 0; pointer-events: none; }
+}
+
+.intro-blade {
+  width: 2px;
+  height: 0;
+  background: linear-gradient(180deg, transparent, var(--crimson), var(--gold), var(--crimson), transparent);
+  animation: bladeSlash 1.2s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s forwards;
+  box-shadow: 0 0 20px var(--crimson), 0 0 40px rgba(220,20,60,0.5);
+}
+
+@keyframes bladeSlash {
+  to { height: 70vh; }
+}
+
+.intro-text-group {
+  position: absolute;
+  text-align: center;
+  opacity: 0;
+  animation: introTextReveal 0.6s ease 1.5s forwards;
+}
+
+@keyframes introTextReveal {
+  from { opacity:0; transform: scale(0.9) translateY(10px); }
+  to   { opacity:1; transform: scale(1)   translateY(0); }
+}
+
+.intro-jp {
+  font-family: serif;
+  font-size: clamp(40px, 8vw, 90px);
+  color: var(--crimson);
+  text-shadow: 0 0 30px var(--crimson), 0 0 60px rgba(220,20,60,0.4);
+  letter-spacing: 0.3em;
+  display: block;
+}
+
+.intro-en {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(14px, 3vw, 28px);
+  color: var(--gold);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-top: 10px;
+  display: block;
+  text-shadow: 0 0 15px var(--gold);
+}
+
+.intro-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.3em;
+  margin-top: 15px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── MAIN LAYOUT ── */
+#app {
+  position: relative; z-index: 10;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  opacity: 0;
+  animation: appReveal 1s ease 4s forwards;
+}
+
+@keyframes appReveal {
+  to { opacity: 1; }
+}
+
+/* ── HEADER ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 30px;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  position: relative;
+}
+
+header::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0;
+  width: 200px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.header-logo {
+  display: flex; align-items: center; gap: 15px;
+}
+
+.logo-circle {
+  position: relative;
+  width: 70px; height: 70px;
+}
+
+.logo-circle img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative; z-index: 2;
+  border: 2px solid var(--crimson);
+}
+
+.logo-ring {
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.logo-ring2 {
+  position: absolute; inset: -10px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+  animation: ringPulse 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes ringPulse {
+  0%,100%{ transform: scale(1); opacity: 0.8; }
+  50%    { transform: scale(1.05); opacity: 0.4; }
+}
+
+.brand-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--glow-gold);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.3em;
+  margin-top: 3px;
+}
+
+.header-status {
+  display: flex; align-items: center; gap: 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+}
+
+.status-dot {
+  display: flex; align-items: center; gap: 6px;
+  color: #00ff88;
+}
+
+.status-dot::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ff88;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 50% { opacity: 0.4; } }
+
+.version-tag {
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+/* ── MAIN CONTENT ── */
+main {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 30px;
+  padding: 40px 0;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+  .commands-section { order: 2; }
+  .pair-section { order: 1; }
+}
+
+/* ── PAIR SECTION ── */
+.pair-section {
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--crimson);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
   margin-bottom: 5px;
 }
 
-h6{
-  color: #ccc;
-  font-size: 12px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
+.blade-divider {
+  display: flex; align-items: center; gap: 10px;
+  margin: 5px 0 20px;
 }
 
-/* Input Styles */
-.input-container{
+.blade-divider::before, .blade-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+}
+
+.blade-divider-icon { color: var(--gold); font-size: 14px; }
+
+/* Pair Card */
+.pair-card {
+  background: var(--panel);
+  border: 1px solid rgba(220,20,60,0.2);
+  border-radius: 4px;
+  padding: 30px;
   position: relative;
-  margin-bottom: 20px;
+  overflow: hidden;
 }
 
-.input-container input{
-  width:100%;
-  height:50px;
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 12px;
-  color: white;
+.pair-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), var(--crimson), transparent);
+}
+
+.pair-card::after {
+  content: '侍';
+  position: absolute; bottom: -20px; right: 10px;
+  font-size: 120px;
+  font-family: serif;
+  color: rgba(139,0,0,0.05);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.pair-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 18px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.pair-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* Input */
+.input-wrap {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.input-prefix {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  display: flex; align-items: center;
   padding: 0 15px;
-  font-size: 16px;
-  text-align: center;
-  transition: 0.3s;
+  color: var(--crimson);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  border-right: 1px solid rgba(220,20,60,0.2);
+  z-index: 1;
 }
 
-.input-container input:focus {
-  border-color: var(--secondary);
-  box-shadow: 0 0 10px var(--secondary);
+.pair-input {
+  width: 100%;
+  height: 52px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(220,20,60,0.25);
+  border-radius: 3px;
+  color: var(--text);
+  padding: 0 15px 0 70px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  transition: 0.3s;
   outline: none;
 }
 
-/* Submit Button */
-#submit {
+.pair-input::placeholder { color: var(--muted); letter-spacing: 0.05em; }
+
+.pair-input:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 1px rgba(220,20,60,0.3), inset 0 0 15px rgba(220,20,60,0.05);
+}
+
+/* Submit Btn */
+.pair-btn {
   width: 100%;
-  height: 50px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(45deg, var(--primary), var(--secondary));
-  color: white;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-  text-transform: uppercase;
-  transition: 0.3s;
-}
-
-#submit:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 242, 255, 0.4);
-}
-
-/* Pair Code Display Area */
-#pair {
-  margin-top: 20px;
-}
-
-.code-box {
-  background: #000;
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px dashed var(--secondary);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.code-text {
-  font-size: 22px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--blood) 0%, var(--crimson) 50%, var(--blood) 100%);
+  border: 1px solid var(--crimson);
   color: #fff;
-  font-weight: bold;
-  letter-spacing: 5px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
 }
 
-/* Copy Button */
+.pair-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: 0.5s;
+}
+
+.pair-btn:hover::before { transform: translateX(100%); }
+
+.pair-btn:hover {
+  box-shadow: 0 0 25px var(--glow-red), 0 0 50px rgba(220,20,60,0.2);
+  transform: translateY(-2px);
+}
+
+.pair-btn:active { transform: translateY(0); }
+
+/* Result Box */
+#pair-result { margin-top: 20px; }
+
+.code-display {
+  background: #000;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 3px;
+  padding: 20px;
+  text-align: center;
+}
+
+.code-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.4em;
+  margin-bottom: 12px;
+}
+
+.code-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 28px;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 20px var(--gold), 0 0 40px rgba(201,168,76,0.4);
+  margin-bottom: 15px;
+  animation: codeGlow 2s ease-in-out infinite;
+}
+
+@keyframes codeGlow {
+  0%,100%{ text-shadow: 0 0 20px var(--gold); }
+  50%    { text-shadow: 0 0 35px var(--gold), 0 0 60px rgba(201,168,76,0.6); }
+}
+
 .copy-btn {
-  background: var(--secondary);
-  color: #000;
-  border: none;
-  padding: 8px 20px;
-  border-radius: 8px;
-  font-weight: bold;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 25px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
   cursor: pointer;
-  font-size: 13px;
+  border-radius: 2px;
+  transition: 0.3s;
+  text-transform: uppercase;
+}
+
+.copy-btn:hover {
+  background: var(--gold);
+  color: #000;
+  box-shadow: 0 0 15px var(--glow-gold);
+}
+
+.msg-error { color: var(--crimson); font-family: 'Share Tech Mono', monospace; font-size: 12px; text-align:center; padding: 15px; }
+.msg-loading { color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: 12px; text-align: center; padding: 15px; }
+
+/* ── COMMANDS SECTION ── */
+.commands-section {
+  display: flex; flex-direction: column; gap: 15px;
+}
+
+.cmd-header {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 14px;
+  color: var(--gold);
+  text-align: center;
+  padding: 15px;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 3px;
+  background: rgba(201,168,76,0.03);
+  text-shadow: 0 0 15px var(--gold);
+  letter-spacing: 0.1em;
+  position: relative;
+}
+
+.cmd-header::before { content: '⚔️ '; }
+.cmd-header::after { content: ' ⚔️'; }
+
+/* Command Group */
+.cmd-group {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
   transition: 0.3s;
 }
 
-.copy-btn:active {
-  transform: scale(0.9);
+.cmd-group:hover {
+  border-color: rgba(220,20,60,0.3);
 }
 
-/* Music Button */
-.music-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 50px;
-  height: 50px;
-  background: var(--primary);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
+.cmd-group-title {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 15px;
+  background: rgba(220,20,60,0.05);
+  border-bottom: 1px solid var(--border);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: var(--crimson);
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 0 15px var(--primary);
-  z-index: 100;
 }
+
+.cmd-group-title .icon { font-size: 14px; }
+
+.cmd-list {
+  padding: 8px 0;
+}
+
+.cmd-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 15px;
+  transition: 0.2s;
+  cursor: default;
+}
+
+.cmd-item:hover {
+  background: rgba(220,20,60,0.05);
+}
+
+.cmd-emoji { font-size: 14px; width: 20px; text-align: center; }
+
+.cmd-code {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid rgba(201,168,76,0.15);
+  min-width: 90px;
+}
+
+.cmd-desc {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+
+footer::before {
+  content: '';
+  position: absolute; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.1;
+}
+
+.footer-brand { color: var(--gold); }
+
+/* ── MUSIC BTN ── */
+.music-btn {
+  position: fixed; bottom: 25px; right: 25px;
+  width: 45px; height: 45px;
+  background: transparent;
+  border: 1px solid var(--crimson);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--crimson);
+  cursor: pointer;
+  z-index: 100;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.music-btn:hover {
+  background: var(--crimson);
+  color: #fff;
+  box-shadow: 0 0 20px var(--glow-red);
+}
+
+/* ── CORNER DECO ── */
+.corner-deco {
+  position: fixed;
+  width: 60px; height: 60px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.corner-deco::before, .corner-deco::after {
+  content: '';
+  position: absolute;
+  background: var(--crimson);
+}
+
+.corner-tl { top: 15px; left: 15px; }
+.corner-tl::before { width: 2px; height: 40px; top: 0; left: 0; }
+.corner-tl::after  { width: 40px; height: 2px; top: 0; left: 0; }
+
+.corner-tr { top: 15px; right: 15px; }
+.corner-tr::before { width: 2px; height: 40px; top: 0; right: 0; }
+.corner-tr::after  { width: 40px; height: 2px; top: 0; right: 0; }
+
+.corner-bl { bottom: 15px; left: 15px; }
+.corner-bl::before { width: 2px; height: 40px; bottom: 0; left: 0; }
+.corner-bl::after  { width: 40px; height: 2px; bottom: 0; left: 0; }
+
+.corner-br { bottom: 15px; right: 15px; }
+.corner-br::before { width: 2px; height: 40px; bottom: 0; right: 0; }
+.corner-br::after  { width: 40px; height: 2px; bottom: 0; right: 0; }
+
+/* Collapsed group */
+.cmd-list.collapsed { display: none; }
 
 </style>
 </head>
-
 <body>
 
-<video class="bg-video" autoplay muted loop playsinline>
+<!-- BG VIDEO -->
+<video class="bg-video" autoplay muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0.18;">
   <source src="https://files.catbox.moe/dlcamg.mp4" type="video/mp4">
 </video>
 
-<div class="box">
-    <img src="https://i.ibb.co/8L0XDHPY/IMG-20260130-WA0036.jpg" alt="Logo" class="logo-img">
-
-    <div class="rgb-text">𝐒𝐀𝐌𝐔𝐑𝐀𝐈 𝐌𝐃 𝐏𝐀𝐈𝐑</div>
-    <h6>Developed by Kaviya</h6>
-
-    <div class="input-container">
-      <input type="number" id="number" placeholder="9476xxxxxxx">
-    </div>
-
-    <button id="submit">Get Pairing Code</button>
-
-    <div id="pair">
-       </div>
+<!-- BACKGROUND SCENE -->
+<div class="bg-scene">
+  <div class="bg-gradient"></div>
+  <div class="vert-lines"></div>
+  <div class="kanji-bg" id="kanjiBg"></div>
+  <div class="embers" id="embers"></div>
 </div>
 
+<!-- CORNER DECORATIONS -->
+<div class="corner-deco corner-tl"></div>
+<div class="corner-deco corner-tr"></div>
+<div class="corner-deco corner-bl"></div>
+<div class="corner-deco corner-br"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-blade"></div>
+  <div class="intro-text-group">
+    <span class="intro-jp">侍</span>
+    <span class="intro-en">DARK SAMURAI MD</span>
+    <div class="intro-sub">INITIALIZING SYSTEM...</div>
+  </div>
+</div>
+
+<!-- AUDIO -->
 <audio id="bgMusic" loop>
   <source src="https://files.catbox.moe/zko0jc.mp3" type="audio/mp3">
 </audio>
 
+<!-- MUSIC BTN -->
 <div class="music-btn" onclick="toggleMusic()" id="musicBtn">
   <i class="fas fa-play"></i>
 </div>
 
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-logo">
+      <div class="logo-circle">
+        <img src="https://i.ibb.co/8L0XDHPY/IMG-20260130-WA0036.jpg" alt="Samurai MD">
+        <div class="logo-ring"></div>
+        <div class="logo-ring2"></div>
+      </div>
+      <div>
+        <div class="brand-title">⚔️ DARK SAMURAI MD</div>
+        <div class="brand-sub">DEVELOPED BY KAVINDA DHANANJAYA</div>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-dot">ONLINE</div>
+      <div class="version-tag">v1.0.0</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- LEFT: COMMANDS -->
+    <div class="commands-section">
+
+      <div class="cmd-header">SAMURAI XMD COMMANDS</div>
+
+      <!-- MAIN -->
+      <div class="cmd-group">
+        <div class="cmd-group-title" onclick="toggleGroup(this)">
+          <span class="icon">🌸</span> MAIN COMMANDS
+          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-item"><span class="cmd-emoji">🏠</span><span class="cmd-code">.menu</span><span class="cmd-desc">Main Menu</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">📜</span><span class="cmd-code">.main</span><span class="cmd-desc">Command List</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">⚡</span><span class="cmd-code">.ping</span><span class="cmd-desc">Bot Speed</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">💚</span><span class="cmd-code">.alive</span><span class="cmd-desc">Bot Status</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🔗</span><span class="cmd-code">.pair</span><span class="cmd-desc">Pairing Code</span></div>
+        </div>
+      </div>
+
+      <!-- DOWNLOADER -->
+      <div class="cmd-group">
+        <div class="cmd-group-title" onclick="toggleGroup(this)">
+          <span class="icon">🎵</span> DOWNLOADER
+          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-item"><span class="cmd-emoji">🎶</span><span class="cmd-code">.song</span><span class="cmd-desc">YouTube MP3</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🎥</span><span class="cmd-code">.video</span><span class="cmd-desc">YouTube MP4</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">📘</span><span class="cmd-code">.fb</span><span class="cmd-desc">Facebook Video</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🎬</span><span class="cmd-code">.tiktok</span><span class="cmd-desc">TikTok No Watermark</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">⚡</span><span class="cmd-code">.tt</span><span class="cmd-desc">TikTok Short</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🔞</span><span class="cmd-code">.xnxx</span><span class="cmd-desc">Adult Video</span></div>
+        </div>
+      </div>
+
+      <!-- GROUP -->
+      <div class="cmd-group">
+        <div class="cmd-group-title" onclick="toggleGroup(this)">
+          <span class="icon">👥</span> GROUP & ADMIN
+          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-item"><span class="cmd-emoji">📢</span><span class="cmd-code">.tagall</span><span class="cmd-desc">Mention All</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🆔</span><span class="cmd-code">.gjid</span><span class="cmd-desc">Group JID List</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">👑</span><span class="cmd-code">.admins</span><span class="cmd-desc">Admin List</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">➕</span><span class="cmd-code">.add</span><span class="cmd-desc">Add Admin</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">➖</span><span class="cmd-code">.deladd</span><span class="cmd-desc">Remove Admin</span></div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="cmd-group">
+        <div class="cmd-group-title" onclick="toggleGroup(this)">
+          <span class="icon">🛠️</span> TOOLS & INFO
+          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-item"><span class="cmd-emoji">🧾</span><span class="cmd-code">.jid</span><span class="cmd-desc">Your JID</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🖼️</span><span class="cmd-code">.getdp</span><span class="cmd-desc">Get Profile Pic</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">📡</span><span class="cmd-code">.cid</span><span class="cmd-desc">Channel Info</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">💾</span><span class="cmd-code">.save</span><span class="cmd-desc">Save Status</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">📰</span><span class="cmd-code">.newslist</span><span class="cmd-desc">Newsletter List</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🚫</span><span class="cmd-code">.unfollow</span><span class="cmd-desc">Unfollow Channel</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🗑️</span><span class="cmd-code">.deleteme</span><span class="cmd-desc">Delete Session</span></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="cmd-group">
+        <div class="cmd-group-title" onclick="toggleGroup(this)">
+          <span class="icon">⚙️</span> SETTINGS
+          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-item"><span class="cmd-emoji">🖼️</span><span class="cmd-code">.setlogo</span><span class="cmd-desc">Set Logo</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">✏️</span><span class="cmd-code">.setbotname</span><span class="cmd-desc">Change Bot Name</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">📊</span><span class="cmd-code">.showconfig</span><span class="cmd-desc">Show Settings</span></div>
+          <div class="cmd-item"><span class="cmd-emoji">🔄</span><span class="cmd-code">.resetconfig</span><span class="cmd-desc">Reset Settings</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: PAIR -->
+    <div class="pair-section">
+
+      <div>
+        <div class="section-label">⚔ AUTHENTICATION</div>
+        <div class="blade-divider"><span class="blade-divider-icon"><i class="fas fa-torii-gate"></i></span></div>
+      </div>
+
+      <div class="pair-card">
+        <div class="pair-title">Get Pairing Code</div>
+        <div class="pair-desc">Enter your WhatsApp number to generate a secure pairing code for DARK SAMURAI MD bot.</div>
+
+        <div class="input-wrap">
+          <div class="input-prefix">+</div>
+          <input type="number" id="number" class="pair-input" placeholder="94 76x xxx xxxx">
+        </div>
+
+        <button id="submit" class="pair-btn">
+          <i class="fas fa-key" style="margin-right:10px;"></i>Generate Pairing Code
+        </button>
+
+        <div id="pair-result"></div>
+      </div>
+
+      <!-- System Info -->
+      <div class="pair-card" style="padding:20px;">
+        <div class="section-label" style="margin-bottom:12px;">⚡ SYSTEM STATUS</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-family:'Share Tech Mono',monospace;font-size:11px;">
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);">BOT STATUS</span>
+            <span style="color:#00ff88;">● ACTIVE</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);">PLATFORM</span>
+            <span style="color:var(--gold);">HEROKU</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+            <span style="color:var(--muted);">VERSION</span>
+            <span style="color:var(--text);">v1.0.0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;">
+            <span style="color:var(--muted);">DEVELOPER</span>
+            <span style="color:var(--crimson);">KAVINDA DHANANJAYA</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>⚔ DARK SAMURAI MD · POWERED BY <span class="footer-brand">KAVIYA DHANANJAYA💫</span></div>
+    <div>ALL RIGHTS RESERVED © 2026</div>
+  </footer>
+
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
-
 <script>
-let a = document.getElementById("pair");
-let b = document.getElementById("submit");
-let c = document.getElementById("number");
-let music = document.getElementById("bgMusic");
-let musicBtn = document.getElementById("musicBtn");
-let started = false;
+// ── KANJI BACKGROUND ──
+const kanji = ['侍','武','道','力','剣','戦','忍','魂','勝','闇','血','鬼'];
+const kanjiBg = document.getElementById('kanjiBg');
+for(let i = 0; i < 12; i++){
+  const el = document.createElement('span');
+  el.textContent = kanji[Math.floor(Math.random()*kanji.length)];
+  el.style.left = (Math.random()*100) + '%';
+  el.style.animationDuration = (15 + Math.random()*20) + 's';
+  el.style.animationDelay = (Math.random()*20) + 's';
+  el.style.fontSize = (60 + Math.random()*80) + 'px';
+  kanjiBg.appendChild(el);
+}
 
-// Music Logic
+// ── EMBERS ──
+const embersCont = document.getElementById('embers');
+function spawnEmber(){
+  const e = document.createElement('div');
+  e.className = 'ember';
+  e.style.left = (Math.random()*100) + '%';
+  e.style.setProperty('--dx', (Math.random()*80-40)+'px');
+  const dur = 4 + Math.random()*6;
+  e.style.animationDuration = dur+'s';
+  e.style.animationDelay = (Math.random()*3)+'s';
+  e.style.width = e.style.height = (1+Math.random()*3)+'px';
+  embersCont.appendChild(e);
+  setTimeout(() => e.remove(), (dur+3)*1000);
+}
+setInterval(spawnEmber, 300);
+
+// ── MUSIC ──
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let musicStarted = false;
+
 function toggleMusic(){
   if(music.paused){
     music.play();
     musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
-  }else{
+  } else {
     music.pause();
     musicBtn.innerHTML = '<i class="fas fa-play"></i>';
   }
 }
 
-// Copy Function
-async function copyCode(code) {
+document.body.addEventListener('click', () => {
+  if(!musicStarted){
+    music.play().then(() => {
+      musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+    }).catch(()=>{});
+    musicStarted = true;
+  }
+}, { once: true });
+
+// ── COPY ──
+async function copyCode(code){
   try {
     await navigator.clipboard.writeText(code);
     const btn = document.querySelector('.copy-btn');
-    btn.innerText = "COPIED!";
-    btn.style.background = "#00ff00";
-    setTimeout(() => {
-      btn.innerText = "COPY CODE";
-      btn.style.background = "var(--secondary)";
+    btn.textContent = '✓ COPIED';
+    btn.style.background = '#00ff88';
+    btn.style.borderColor = '#00ff88';
+    btn.style.color = '#000';
+    setTimeout(()=>{
+      btn.textContent = 'COPY CODE';
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.color = '';
     }, 2000);
-  } catch (err) {
-    alert("Failed to copy");
+  } catch(e){
+    alert('Copy failed');
   }
 }
 
-b.addEventListener("click", async (e) => {
+// ── PAIR ──
+document.getElementById('submit').addEventListener('click', async (e) => {
   e.preventDefault();
-  if(!c.value){
-    a.innerHTML = '<span style="color:#ff4444">Enter number first!</span>';
+  const numberEl = document.getElementById('number');
+  const result   = document.getElementById('pair-result');
+  let number = (numberEl.value || '').replace(/[^0-9]/g,'');
+
+  if(!number){
+    result.innerHTML = '<div class="msg-error">⚠ Enter your number first</div>';
     return;
   }
-  
-  let number = c.value.replace(/[^0-9]/g, "");
   if(number.length < 10){
-    a.innerHTML = '<span style="color:#ff4444">Invalid Number!</span>';
+    result.innerHTML = '<div class="msg-error">⚠ Invalid number format</div>';
     return;
   }
 
-  a.innerHTML = '<div style="color:white"><i class="fas fa-spinner fa-spin"></i> Generating...</div>';
-  
+  result.innerHTML = `<div class="msg-loading"><i class="fas fa-spinner fa-spin"></i> &nbsp;GENERATING PAIRING CODE...</div>`;
+
   try {
-    let { data } = await axios(`/code?number=${number}`);
-    let code = data.code || "ERROR";
-    
-    a.innerHTML = `
-      <div class="code-box">
-        <span style="color:var(--secondary); font-size:12px;">YOUR PAIRING CODE:</span>
-        <div class="code-text">${code}</div>
+    const { data } = await axios(`/code?number=${number}`);
+    const code = data.code || 'ERROR';
+    result.innerHTML = `
+      <div class="code-display">
+        <div class="code-label">YOUR PAIRING CODE</div>
+        <div class="code-value">${code}</div>
         <button class="copy-btn" onclick="copyCode('${code}')">COPY CODE</button>
-      </div>
-    `;
-  } catch (e) {
-    a.innerHTML = '<span style="color:red">Server Error! Try again.</span>';
+      </div>`;
+  } catch(err){
+    result.innerHTML = '<div class="msg-error">✕ SERVER ERROR — PLEASE TRY AGAIN</div>';
   }
 });
 
-// Auto play music on first click
-document.body.addEventListener("click", () => {
-  if(!started){
-    music.play();
-    musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
-    started = true;
+// ── COLLAPSIBLE GROUPS ──
+function toggleGroup(titleEl){
+  const list = titleEl.nextElementSibling;
+  const icon = titleEl.querySelector('.fa-chevron-down, .fa-chevron-up');
+  list.classList.toggle('collapsed');
+  if(icon){
+    icon.className = list.classList.contains('collapsed')
+      ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+    icon.style.marginLeft = 'auto';
+    icon.style.fontSize = '10px';
   }
-}, {once: true});
+}
 </script>
-
 </body>
 </html>
