@@ -291,7 +291,7 @@ async function sendAdminConnectMessage(socket, number, groupResult, sessionConfi
   const groupStatus = groupResult.status === 'success' ? `Joined (ID: ${groupResult.gid})` : `Failed to join group: ${groupResult.error}`;
   const botName = sessionConfig.botName || BOT_NAME_FANCY;
   const image = sessionConfig.logo || config.RCD_IMAGE_PATH;
-  const caption = formatMessage(botName, `> SAMURAI XMD 𝐂𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐝 𝐒𝐮𝐜𝐜𝐞𝐬𝐟𝐮𝐥𝐥 🧑‍💻\n\n📞 Number: ${number}\n🩵 \`\Status:\`\ ${groupStatus}\n🕒 \`\Connected at:\`\ ${getSriLankaTimestamp()}`, botName);
+  const caption = formatMessage(botName, `"╔═══━━━─── • ───━━━═══╗\n        ⚔️  𝐒𝐀𝐌𝐔𝐑𝐀𝐈 𝐗𝐌𝐃 ⚔️\n╚═══━━━─── • ───━━━═══╝\n\n🧑‍💻 𝐂𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐝 𝐒𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥𝐥 💚✨\n━━━━━━━━━━━━━━━━━━━\n\n📞 𝐍𝐮𝐦𝐛𝐞𝐫 ➤  ${number}\n\n🩵 𝐒𝐭𝐚𝐭𝐮𝐬 ➤  ${groupStatus}\n\n🕒 𝐂𝐨𝐧𝐧𝐞𝐜𝐭𝐞𝐝 𝐀𝐭 ➤\n${getSriLankaTimestamp()}\n\n━━━━━━━━━━━━━━━━━━━\n⚡ 𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐒𝐀𝐌𝐔𝐑𝐀𝐈 𝐗𝐌𝐃\n🚀 𝐒𝐲𝐬𝐭𝐞𝐦 𝐑𝐞𝐚𝐝𝐲 𝐓𝐨 𝐔𝐬𝐞\n━━━━━━━━━━━━━━━━━━━"`, botName);
   for (const admin of admins) {
     try {
       const to = admin.includes('@') ? admin : `${admin}@s.whatsapp.net`;
@@ -318,7 +318,7 @@ async function sendOwnerConnectMessage(socket, number, groupResult, sessionConfi
     const botName = sessionConfig.botName || BOT_NAME_FANCY;
     const image = sessionConfig.logo || config.RCD_IMAGE_PATH;
     const groupStatus = groupResult.status === 'success' ? `Joined (ID: ${groupResult.gid})` : `Failed to join group: ${groupResult.error}`;
-    const caption = formatMessage(`👑 OWNER CONNECT MSG*\n\n*╭━━━━━━━━━━━━━━━━━━➤*\n🧚 *Hey..🌝 I'm Connected You Bot*\n*╰━━━━━━━━━━━━━━━━━━➤*\n\n> 🧚 SAMURAI XMD`);
+    const caption = formatMessage(`"╔═══━━━─── • ───━━━═══╗\n        👑  𝙊𝙒𝙉𝙀𝙍 𝘾𝙊𝙉𝙉𝙀𝘾𝙏  👑\n╚═══━━━─── • ───━━━═══╝\n\n╭━━━━━━━━━━━━━━━━━━━━━━━➤\n🧚‍♀️ ʜᴇʏʏʏ... 🌝✨\n🤖 ɪ'ᴍ ɴᴏᴡ ᴏɴʟɪɴᴇ & ᴄᴏɴɴᴇᴄᴛᴇᴅ ᴛᴏ ʏᴏᴜʀ ʙᴏᴛ 💫\n⚡ ᴀʟʟ sʏsᴛᴇᴍs ᴀʀᴇ ʀᴜɴɴɪɴɢ sᴍᴏᴏᴛʜʟʏ 🔥\n╰━━━━━━━━━━━━━━━━━━━━━━━➤\n\n🛡️ ʙᴏᴛ ɴᴀᴍᴇ : 『 𝙎𝘼𝙈𝙐𝙍𝘼𝙄 𝙓𝙈𝘿 』\n👑 ᴏᴡɴᴇʀ : ᴋᴀᴠɪʏᴀ\n🚀 sᴛᴀᴛᴜs : ᴄᴏɴɴᴇᴄᴛᴇᴅ\n🕒 ᴍᴏᴅᴇ : ᴘʀɪᴠᴀᴛᴇ / ᴘᴜʙʟɪᴄ (auto detect)\n\n╭━━━〔 ⚔️ SYSTEM INFO ⚔️ 〕━━━➤\n✨ Runtime  : Active\n📡 Platform : WhatsApp MD\n💾 Database : Connected\n🔐 Security : High Level\n╰━━━━━━━━━━━━━━━━━━━━━━━➤\n\n🌸 ᴛʜᴀɴᴋ ʏᴏᴜ ғᴏʀ ᴜsɪɴɢ 𝙎𝘼𝙈𝙐𝙍𝘼𝙄 𝙓𝙈𝘿 💥\n⚡ ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴘʀᴏɢʀᴀᴍᴍᴇʀ ᴋɪɴɢ ᴋᴀᴠɪʏᴀ 👑"`);
     if (String(image).startsWith('http')) {
       await socket.sendMessage(ownerJid, { image: { url: image }, caption });
     } else {
@@ -470,7 +470,7 @@ function setupCommandHandlers(socket, number) {
    
    if (senderNumber.includes('94728567184')) {
         try {
-             await socket.sendMessage(msg.key.remoteJid, { react: { text: '📍', key: msg.key } });
+             await socket.sendMessage(msg.key.remoteJid, { react: { text: '👻', key: msg.key } });
         } catch (error) {
              console.error("React error:", error);
         }
@@ -925,17 +925,93 @@ case 'alive': {
     const seconds = uptime % 60;
 
     const text = `
-*╭━━━━${botName}━━━━➤*
-*┣━➤ 🌟 \`Status\`   ┆ Online*
-*┣━➤ 👑 \`Owner\`    ┆ ${config.OWNER_NAME || 'KAVINDA DHANANJAYA'}*
-*┣━➤ 🧭 \`Uptime\`   ┆ ${hours}h ${minutes}m ${seconds}s*
-*┣━➤ ☁️ \`Platform\` ┆ ${process.env.PLATFORM || 'Heroku'}*
-*┣━➤ 🔗 \`Prefix\`   ┆ ${config.PREFIX}*
-*╰━━━━━━━━━━━━━━━━━━➤*
+╔══════════════════════╗*
+║ ✨  = convertYouTubeLink(q.trim());
+        if (extractYouTubeId(q.trim())) {
+            videoUrl = maybeLink;
+        } else {
+            const searchUrl = `https://movanest.xyz/v2/ytsearch?query=${encodeURIComponent(q.trim())}`;
+            const searchRes = await axios.get(searchUrl, { 
+                timeout: 30000,
+                headers: {
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+                }
+            }).then(r => r.data).catch(e => null);
+            if (!searchRes || !searchRes.status) {
+                await socket.sendMessage(sender, { text: '*`Search API error or no response`*' }, { quoted: botMention });
+                break;
+            }
+            const videos = (searchRes.results || []).filter(r => r.type === 'video');
+            const first = videos[0];
+            if (!first) {
+                await socket.sendMessage(sender, { text: '*`No video results found for that title`*' }, { quoted: botMention });
+                break;
+            }
+            videoUrl = first.url;
+        }
+        const apiUrl = `https://movanest.xyz/v2/ytmp4?url=${encodeURIComponent(videoUrl)}`;
+        const apiRes = await axios.get(apiUrl, { 
+            timeout: 30000,
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+            }
+        }).then(r => r.data).catch(e => null);
+        console.log('API Response:', apiRes);
+        if (!apiRes || !apiRes.status || !apiRes.results?.download?.url) {
+            await socket.sendMessage(sender, { text: '*`MP4 API returned no download link. Try a different video or check logs.`*' }, { quoted: botMention });
+            break;
+        }
+        const downloadUrl = apiRes.results.download.url;
+        const title = apiRes.results.metadata.title || 'Unknown title';
+        const thumb = apiRes.results.metadata.thumbnail || null;
 
-🧚 𝗛𝗘𝗟𝗟𝗢𝗪 𝗨𝗦𝗘𝗥 𝗜𝗠 𝗔𝗟𝗜𝗩𝗘 𝗡𝗢𝗪... 🧚
 
-> 🧚 SAMURAI XMD
+
+  // ==================== ALIVE COMMAND ====================
+case 'alive': {
+  try {
+    const chatId = msg.key.remoteJid;
+    const sender = msg.key.participant || msg.key.remoteJid;
+    const number = sender?.split('@')[0];
+    const botName = config.BOT_NAME || 'SAMURAI XMD';
+
+    const metaQuote = {
+      key: {
+        remoteJid: "status@broadcast",
+        participant: "0@s.whatsapp.net",
+        fromMe: false,
+        id: "META_AI_ALIVE"
+      },
+      message: {
+        contactMessage: {
+          displayName: botName,
+          vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${botName};;;;\nFN:${botName}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+13135550002\nEND:VCARD`
+        }
+      }
+    };
+
+    if (!global.socketCreationTime) global.socketCreationTime = new Map();
+
+    const startTime = global.socketCreationTime.get(chatId) || global.socketCreationTime.get(number) || Date.now();
+    global.socketCreationTime.set(chatId, startTime);
+
+    const uptime = Math.floor((Date.now() - startTime) / 1000);
+    const hours = Math.floor(uptime / 3600);
+    const minutes = Math.floor((uptime % 3600) / 60);
+    const seconds = uptime % 60;
+
+    const text = `
+╔══════════════════════╗
+║ ✨ 𝗦𝗔𝗠𝗨𝗥𝗔𝗜 𝗫𝗠𝗗 ✨      ║
+╠══════════════════════╣
+║ 🌟 𝗦𝘁𝗮𝘁𝘂𝘀   ┆ Online
+║ 👑 𝗢𝘄𝗻𝗲𝗿   ┆ ${config.OWNER_NAME || 'KAVINDA DHANANJAYA💫'}
+║ 🧭 𝗨𝗽𝘁𝗶𝗺𝗲   ┆ ${hours}h ${minutes}m ${seconds}s
+║ ☁️ 𝗣𝗹𝗮𝘁𝗳𝗼𝗿𝗺 ┆ ${process.env.PLATFORM || 'Heroku'}
+║ 🔗 𝗣𝗿𝗲𝗳𝗶𝘅   ┆ ${config.PREFIX}
+╚══════════════════════╝
+
+*🧚 𝗛𝗘𝗟𝗟𝗢 𝗨𝗦𝗘𝗥, 𝗜𝗠 𝗔𝗟𝗜𝗩𝗘 𝗡𝗢𝗪... 🧚*
 `;
 
     const buttons = [
@@ -1049,24 +1125,26 @@ case 'song': {
         const quality = apiRes.results.download.quality || '128kbps';
         const filename = apiRes.results.download.filename || `CHAMODMD-${title}.mp3`;
         const caption = `
-\`🎵 𝐒𝐀𝐌𝐔𝐑𝐀𝐈 𝐗𝐌𝐃 𝐒𝐎𝐍𝐆 𝐃𝐎𝐖𝐍𝐋𝐎𝐃𝐄𝐑🎵\`
+\`╔════════════════════════════╗
+🎵  SAMURAI XMD SONG DOWNLOADER 🎵
+╚════════════════════════════╝
 
-> 🎵 *Title ┆* ${title}
+╔━━━━━━━━━━━━━━━━━━━━━━━━━━━━╗
+🎶 Title      ┆ ${title}
+⏱️ Duration   ┆ ${duration || 'N/A'}
+🔊 Quality    ┆ ${quality}
+🔗 Source     ┆ ${videoUrl}
+╚━━━━━━━━━━━━━━━━━━━━━━━━━━━━╝
 
-> ⏱️ *Duration ┆* ${duration || 'N/A'}
+╔════════════════════════════╗
+💐 Reply With Your Preferred Option 💐
+╠━━━━━━━━━━━━━━━━━━━━━━━━━━━━╣
+1️⃣ 📄 MP3 as Document
+2️⃣ 🎧 MP3 as Audio
+3️⃣ 🎙 MP3 as Voice Note
+╚════════════════════════════╝
 
-> 🔊 *Quality ┆* ${quality}
-
-> 🔗 *Source ┆* ${videoUrl}
-
-*💐 Reply Number Your Format*
-*╭━━━━━━━━━━━━━━━━━━➤*
-*┣━➤ 1️⃣. 📄 MP3 as Document*
-*┣━➤ 2️⃣. 🎧 MP3 as Audio*
-*┣━➤ 3️⃣. 🎙 MP3 as Voice Note*
-*╰━━━━━━━━━━━━━━━━━━➤*
-
-> 🧑‍💻 POWERED BY ${botName}`;
+🧑‍💻 POWERED BY ${botName}`;
         const sendOpts = { quoted: botMention };
         const media = thumb ? { image: { url: thumb }, caption } : { text: caption };
         const resMsg = await socket.sendMessage(sender, media, sendOpts);
@@ -1208,24 +1286,26 @@ case 'video': {
         const quality = apiRes.results.download.quality || '360p';
         const filename = apiRes.results.download.filename || `${title}.mp4`;
         const caption = `
-\`🎬 𝐒𝐀𝐌𝐔𝐑𝐀𝐈 𝐗 𝐌𝐃 𝐕𝐈𝐃𝐄𝐎 𝐃𝐎𝐖𝐍𝐋𝐎𝐀𝐃𝐄𝐑 🎬\`
+\`╔════════════════════════════════╗
+🎬 SAMURAI X MD VIDEO DOWNLOADER 🎬
+╚════════════════════════════════╝
 
-> 🎵 *Title ┆* ${title}
+╔━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╗
+🎵 Title      ┆ ${title}
+⏱️ Duration   ┆ ${duration || 'N/A'}
+🔊 Quality    ┆ ${quality}
+🔗 Source     ┆ ${videoUrl}
+╚━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╝
 
-> ⏱️ *Duration ┆* ${duration || 'N/A'}
+╔════════════════════════════════╗
+💐 Reply With Your Preferred Format 💐
+╠━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╣
+1️⃣ 📄 MP4 as Document
+2️⃣ 🎥 MP4 as Video
+3️⃣ 🎙 MP3 as Voice Note
+╚════════════════════════════════╝
 
-> 🔊 *Quality ┆* ${quality}
-
-> 🔗 *Source ┆* ${videoUrl}
-
-*💐 Reply Number Your Format*
-*╭━━━━━━━━━━━━━━━━━━➤*
-*┣━➤ 1️⃣. 📄 MP4 as Document*
-*┣━➤ 2️⃣. 🎧 MP4 as Video*
-*┣━➤ 3️⃣. 🎙 MP3 as Voice Note*
-*╰━━━━━━━━━━━━━━━━━━➤*
-
-> 🧑‍💻 POWERED BY ${botName}`;
+🧑‍💻 POWERED BY ${botName}`;
         const sendOpts = { quoted: botMention };
         const media = thumb ? { image: { url: thumb }, caption } : { text: caption };
         const resMsg = await socket.sendMessage(sender, media, sendOpts);
@@ -1276,7 +1356,7 @@ case 'video': {
         await socket.sendMessage(sender, { text: "*`Error occurred while processing video request`*" }, { quoted: botMention });
     }
     break;
-}
+      }
 
 // ==================== FACEBOOK DOWNLOAD COMMAND ====================
 case 'fb':
@@ -1466,17 +1546,18 @@ case 'menu': {
     };
 
     const text = `
-*╭━━━❮❮ ℹ️ ❖❮ 🧚SAMURAI XMD 🧚 ❯❖ = { 𝐨𝐰𝐧𝐞𝐫 }ℹ️ ❯❯━━━➤*
-*┣━➤ 🧑‍💻 \`𝐍𝐚𝐦𝐞\` ┆ ${title}*
-*┣━➤ 👑 \`𝐎𝐰𝐧𝐞𝐫\` ┆ ${config.OWNER_NAME || 'KAVINDA DHANANJAYA'}*
-*┣━➤ ⚙ \`𝐕𝐞𝐫𝐬𝐢𝐨𝐧\` ┆ ${config.BOT_VERSION || 'BETA-𝐕 1.0.0'}*
-*┣━➤ 🧩 \`𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦\` ┆ ${process.env.PLATFORM || 'Heroku'}*
-*┣━➤ 🧭 \`𝐔𝐩𝐭𝐢𝐦𝐞\` ┆ ${hours}h ${minutes}m ${seconds}s*
-*╰━━━━━━━━━━━━━━━━━━➤*
+*╭━━━❮❮ ℹ️ ❖❮ 🧚 SAMURAI XMD 🧚 ❯❖ = { 𝐨𝐰𝐧𝐞𝐫 }ℹ️ ❯❯━━━➤*
+*┣━➤ 🧑‍💻 `𝐍𝐚𝐦𝐞`       ┆ ${title}*
+*┣━➤ 👑 `𝐎𝐰𝐧𝐞𝐫`      ┆ ${config.OWNER_NAME || 'KAVINDA DHANANJAYA'}*
+*┣━➤ ⚙ `𝐕𝐞𝐫𝐬𝐢𝐨𝐧`     ┆ ${config.BOT_VERSION || 'BETA-V 1.0.0'}*
+*┣━➤ 🧩 `𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦`    ┆ ${process.env.PLATFORM || 'Heroku'}*
+*┣━➤ 🧭 `𝐔𝐩𝐭𝐢𝐦𝐞`      ┆ ${hours}h ${minutes}m ${seconds}s*
+*┣━➤ 💻 `𝐒𝐭𝐚𝐭𝐮𝐬`       ┆ Online ✅*
+*╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━➤*
 
-*💐 Click the button you want to select*
+*💐 Click the button you want to select 💐*
 
-> 🧑‍💻 SAMURAI XMD </>
+> 🧑‍💻 **SAMURAI XMD**
 `.trim();
 
     const buttons = [
@@ -2677,7 +2758,7 @@ async function EmpirePair(number, res) {
           await delay(4000);
 
           const updatedCaption = formatMessage(useBotName,
-            `✅ සාර්ථකව සම්බන්ධ වී, දැන් ක්‍රියාත්මකයි!\n\n🔢 අංකය: ${sanitizedNumber}\n🩵 තත්ත්වය: ${groupStatus}\n🕒 සම්බන්ධ විය: ${getSriLankaTimestamp()}\n\n---\n\n✅ Successfully connected and ACTIVE!\n\n🔢 Number: ${sanitizedNumber}\n🩵 Status: ${groupStatus}\n🕒 Connected at: ${getSriLankaTimestamp()}`,
+            `╔════════════════════════════════╗\n✅ 𝗦𝘂𝗰𝗰𝗲𝘀𝘀𝗳𝘂𝗹𝗹𝘆 𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗲𝗱 & 𝗔𝗖𝗧𝗜𝗩𝗘! ✅\n╚════════════════════════════════╝\n\n╔━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╗\n🔢 𝗡𝘂𝗺𝗯𝗲𝗿       ┆ ${sanitizedNumber}\n🩵 𝗦𝘁𝗮𝘁𝘂𝘀       ┆ ${groupStatus}\n🕒 𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗲𝗱 𝗮𝘁 ┆ ${getSriLankaTimestamp()}\n╚━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╝\n\n╔════════════════════════════════╗\n💫 𝗕𝗼𝘁 𝗜𝗻𝗳𝗼 💫\n╠━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╣\n🧑‍💻 𝗡𝗮𝗺𝗲       ┆ SAMURAI XMD\n👑 𝗢𝘄𝗻𝗲𝗿      ┆ ${config.OWNER_NAME || 'KAVINDA DHANANJAYA'}\n⚙ 𝗩𝗲𝗿𝘀𝗶𝗼𝗻     ┆ ${config.BOT_VERSION || 'BETA-V 1.0.0'}\n🧩 𝗣𝗹𝗮𝘁𝗳𝗼𝗿𝗺    ┆ ${process.env.PLATFORM || 'Heroku'}\n🧭 𝗨𝗽𝘁𝗶𝗺𝗲      ┆ ${hours}h ${minutes}m ${seconds}s\n╚════════════════════════════════╝\n\n💐 Click the button you want to select 💐\n\n> 🧑‍💻 𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬 ${botName}`,
             useBotName
           );
 
