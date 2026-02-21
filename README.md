@@ -1,38 +1,59 @@
-<!-- Animated Header --><p align="center">
-<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=4000&color=00F7FF&center=true&vCenter=true&width=900&lines=⚔️+SAMURAI+XMD+WHATSAPP+BOT;MULTI+DEVICE+AUTOMATION+BOT;POWERED+BY+PROGRAMMER+KING+KAVIYA" />
+<!-- ================= HEADER ================= --><p align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&size=40&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=900&lines=DARK+SAMURAI+MD+MINI+BOT;WHATSAPP+MULTI+DEVICE+BOT;POWERED+BY+PROGRAMMER+KING+KAVIYA;FAST+PLUGIN+SYSTEM" />
+</p><p align="center">
+<img src="https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif" width="600">
 </p>---
 
-⚔️ SAMURAI XMD BOT
+⚔️ DARK SAMURAI MD MINI BOT
 
+<div align="center">
 
-🧑‍💻 OWNER
+![Stars](https://img.shields.io/github/stars/darksamuraimd2/DARK-SAMURAI-MD-MINI-BOT?style=for-the-badge)
+![Forks](https://img.shields.io/github/forks/darksamuraimd2/DARK-SAMURAI-MD-MINI-BOT?style=for-the-badge)
+![Issues](https://img.shields.io/github/issues/darksamuraimd2/DARK-SAMURAI-MD-MINI-BOT?style=for-the-badge)
+![Repo Size](https://img.shields.io/github/repo-size/darksamuraimd2/DARK-SAMURAI-MD-MINI-BOT?style=for-the-badge)
+
+</div>
+
+👑 OWNER
 
 PROGRAMMER KING KAVIYA
 
+📞 WhatsApp
+https://wa.me/94728567184
+
+🌐 GitHub
+https://github.com/darksamuraimd2
+
 ---
 
-🚀 BOT FEATURES
+🤖 BOT PREVIEW
 
-✨ AI Chatbot
-🎙 Auto Voice Reply
-💬 Auto Reply System
-👑 Admin Commands
-📊 Bot Status System
-⚡ Fast Speed
-🧩 Plugin System
-📥 Media Downloader
-🎮 Fun Commands
-🔒 Secure System
+<p align="center">
+<img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" width="450">
+</p>---
+
+✨ FEATURES
+
+• AI Chatbot
+• Auto Reply System
+• Auto Voice Reply
+• Admin Commands
+• Group Management
+• Media Downloader
+• Plugin Command System
+• Fast Response
 
 ---
 
 📂 PROJECT STRUCTURE
 
-SAMURAI-XMD
+DARK-SAMURAI-MD-MINI-BOT
 │
 ├── pair
 ├── plugins
 ├── lib
+├── session
 ├── config.js
 ├── package.json
 ├── main.js
@@ -40,21 +61,21 @@ SAMURAI-XMD
 
 ---
 
-⚙️ SETUP GUIDE
+⚙️ INSTALLATION
 
-1. CLONE REPOSITORY
+Clone Repo
 
-git clone https://github.com/darksamuraimd2/samurai-xmd
+git clone https://github.com/darksamuraimd2/DARK-SAMURAI-MD-MINI-BOT
 
-2. OPEN FOLDER
+Open Folder
 
-cd samurai-xmd
+cd DARK-SAMURAI-MD-MINI-BOT
 
-3. INSTALL PACKAGES
+Install Modules
 
 npm install
 
-4. START BOT
+Start Bot
 
 node main.js
 
@@ -65,73 +86,86 @@ node main.js
 Edit config.js
 
 OWNER_NUMBER = "94728567184"
-OWNER_NAME = "KAVIYA"
-BOT_NAME = "SAMURAI XMD"
+OWNER_NAME = "PROGRAMMER KING KAVIYA"
+BOT_NAME = "DARK SAMURAI MD MINI BOT"
 
 ---
 
-🧩 COMMAND LIST
+📜 COMMANDS
 
 Command| Description
-.menu| Open bot menu
-.alive| Check bot online
-.ping| Speed test
+.menu| Main Menu
+.alive| Bot Status
+.ping| Bot Speed
 .ai| AI Chat
-.play| Download music
-.owner| Contact owner
+.play| Music
+.owner| Contact Owner
 
 ---
 
-🌍 DEPLOY OPTIONS
+🚀 DEPLOY OPTIONS
 
 Railway
 
-""Deploy on Railway" (https://railway.app/button.svg)" (https://railway.app)
+https://railway.app
 
 Heroku
 
-""Deploy" (https://www.herokucdn.com/deploy/button.svg)" (https://heroku.com/deploy)
+https://heroku.com
 
 Replit
 
-""Run on Replit" (https://replit.com/badge/github/yourusername/samurai-xmd)" (https://replit.com)
+https://replit.com
 
 ---
 
 📊 GITHUB STATS
 
-<p align="center"><img src="https://github-readme-stats.vercel.app/api?username=yourusername&show_icons=true&theme=tokyonight"><img src="https://github-readme-streak-stats.herokuapp.com/?user=darksamuraimd2&theme=tokyonight"></p>---
+<p align="center"><img src="https://github-readme-stats.vercel.app/api?username=darksamuraimd2&show_icons=true&theme=tokyonight"><img src="https://github-readme-streak-stats.herokuapp.com/?user=darksamuraimd2&theme=tokyonight"></p>---
 
-👀 PROFILE VIEWS
+👀 VISITORS
 
 <p align="center">
-<img src="https://komarev.com/ghpvc/?username=darksamuraimd2&color=blue">
+<img src="https://komarev.com/ghpvc/?username=darksamuraimd2&color=blue&style=for-the-badge">
 </p>---
+
+🧩 PLUGINS
+
+Add plugins inside:
+
+plugins/
+
+Example
+
+plugins/menu.js
+plugins/ai.js
+plugins/downloader.js
+
+---
 
 🤝 CONTRIBUTING
 
 Pull requests are welcome.
-If you want new features open an issue.
+Fork the repo and add features.
 
 ---
 
 ⚠️ DISCLAIMER
 
-This bot is made for education purposes only.
-Misuse may result in WhatsApp ban.
+This project is made for educational purposes only.
 
 ---
 
 ⭐ SUPPORT
 
-If you like this project give a ⭐
+Give a ⭐ if you like this project.
 
 ---
 
-💀 POWERED BY
+⚡ POWERED BY
 
 PROGRAMMER KING KAVIYA
 
 <p align="center">
-<img src="https://i.imgur.com/ZF6s192.gif">
+<img src="https://media.giphy.com/media/fAnEC88LccN7a/giphy.gif" width="400">
 </p>
