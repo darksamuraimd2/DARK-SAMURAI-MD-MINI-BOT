@@ -394,42 +394,7 @@ async function setupStatusHandlers(socket) {
   });
 }
 
-// ════════════════════════════════════════════════════════════
-//  TTS AUTO-REPLY
-// ════════════════════════════════════════════════════════════
 
-function setupTTSHandler(socket) {
-  const ttsTriggers = {
-    'hi':{'reply':'හෙලෝ! කොහොමද?','lang':'si'},
-    'hello':{'reply':'හෙලෝ! සුභ දවසක්!','lang':'si'},
-    'හෙලෝ':{'reply':'හෙලෝ! කොහොමද ඉන්නේ?','lang':'si'},
-    'හායි':{'reply':'හායි! සුභ දවසක් වේවා!','lang':'si'},
-    'bye':{'reply':'හරි, ආයෙ කතා කරමු!','lang':'si'},
-    'thanks':{'reply':'ස්තූතියි! ❤️','lang':'si'},
-    'thank you':{'reply':'ස්තූතියි! ඔයාත් හොඳින් ඉන්න!','lang':'si'},
-    'good morning':{'reply':'සුභ උදෑසනක්! දවස හොඳ වේවා!','lang':'si'},
-    'good night':{'reply':'සුභ රාත්‍රියක්! හොඳට නිදාගන්න!','lang':'si'},
-  };
-  socket.ev.on('messages.upsert', async ({ messages }) => {
-    try {
-      const msg = messages[0];
-      if (!msg?.message || msg.key.fromMe || msg.key.remoteJid === 'status@broadcast') return;
-      const type = getContentType(msg.message);
-      const body = type==='conversation' ? msg.message.conversation : type==='extendedTextMessage' ? msg.message.extendedTextMessage.text : '';
-      if (!body) return;
-      const lower = body.toLowerCase().trim();
-      let matched = null;
-      for (const [kw, data] of Object.entries(ttsTriggers)) { if (lower.includes(kw.toLowerCase())) { matched = data; break; } }
-      if (!matched) return;
-      await socket.sendPresenceUpdate('recording', msg.key.remoteJid);
-      await delay(1200);
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(matched.reply)}&tl=${matched.lang}&client=tw-ob`;
-      const resp = await axios.get(url, { responseType: 'arraybuffer', timeout: 8000 });
-      const buf = Buffer.from(resp.data);
-      await socket.sendMessage(msg.key.remoteJid, { audio: buf, mimetype: 'audio/mpeg', ptt: true }, { quoted: msg });
-    } catch(e){ console.error('TTS error:', e.message); }
-  });
-}
 
 // ════════════════════════════════════════════════════════════
 //  PLUGIN SYSTEM
