@@ -2,1022 +2,1674 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚔️ DARK SAMURAI MD</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>⚔️ SAMURAI XMD</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
-:root {
-  --blood: #8b0000;
-  --crimson: #dc143c;
-  --ember: #ff4500;
-  --gold: #c9a84c;
-  --dim-gold: #7a6030;
-  --dark: #050505;
-  --panel: #0d0d0d;
-  --border: #1a1a1a;
-  --text: #e8d5b0;
-  --muted: #6b5a3e;
-  --glow-red: rgba(220,20,60,0.6);
-  --glow-gold: rgba(201,168,76,0.4);
-}
-
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-
-body {
-  min-height: 100vh;
-  background: var(--dark);
-  color: var(--text);
-  font-family: 'Rajdhani', sans-serif;
-  overflow-x: hidden;
-  cursor: crosshair;
-}
-
-/* ── SCANLINE + NOISE OVERLAY ── */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 9999;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,0.07) 2px,
-    rgba(0,0,0,0.07) 4px
-  );
-  animation: scanFlicker 8s infinite;
-}
-
-@keyframes scanFlicker {
-  0%,100%{ opacity:1 }
-  92%{ opacity:1 }
-  93%{ opacity:0.85 }
-  94%{ opacity:1 }
-  96%{ opacity:0.9 }
-  97%{ opacity:1 }
-}
-
-/* ── BACKGROUND ── */
-.bg-scene {
-  position: fixed; inset: 0; z-index: 0;
-  overflow: hidden;
-}
-
-.bg-gradient {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(139,0,0,0.25) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 80% 100%, rgba(139,0,0,0.15) 0%, transparent 60%),
-    linear-gradient(180deg, #050505 0%, #0a0203 50%, #050505 100%);
-}
-
-/* Floating Kanji */
-.kanji-bg {
-  position: absolute; inset: 0;
-  overflow: hidden;
-  opacity: 0.04;
-}
-
-.kanji-bg span {
-  position: absolute;
-  font-size: clamp(60px, 10vw, 140px);
-  color: var(--crimson);
-  font-family: serif;
-  animation: kanjiDrift linear infinite;
-  filter: blur(0.5px);
-}
-
-@keyframes kanjiDrift {
-  0%   { transform: translateY(110vh) rotate(-5deg); opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateY(-20vh) rotate(5deg); opacity: 0; }
-}
-
-/* Ember Particles */
-.embers {
-  position: absolute; inset: 0;
-  pointer-events: none;
-}
-.ember {
-  position: absolute;
-  bottom: -10px;
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  background: var(--ember);
-  animation: emberRise linear infinite;
-  box-shadow: 0 0 6px var(--ember), 0 0 12px rgba(255,69,0,0.5);
-}
-@keyframes emberRise {
-  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
-  100% { transform: translateY(-100vh) translateX(var(--dx, 40px)) scale(0); opacity: 0; }
+:root{
+  --bg:#0a0a0a;--bg2:#111;--bg3:#181818;--bg4:#1e1e1e;
+  --red:#e8001d;--red2:#ff1a35;--red3:rgba(232,0,29,.15);
+  --gold:#f5c400;--gold2:#cc9900;--gold3:rgba(245,196,0,.12);
+  --cyan:#00d4ff;--cyan3:rgba(0,212,255,.1);
+  --green:#00e676;--green3:rgba(0,230,118,.1);
+  --purple:#b040ff;--purple3:rgba(176,64,255,.1);
+  --text:#f0f0f0;--text2:#888;--text3:#555;
+  --border:rgba(232,0,29,.2);--border2:rgba(255,255,255,.07);
+  --r:10px;--rs:7px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* particle bg */
+body::before{content:'';position:fixed;inset:0;
+  background-image:radial-gradient(circle at 20% 50%,rgba(232,0,29,.04) 0%,transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(245,196,0,.03) 0%,transparent 50%);
+  pointer-events:none;z-index:0;}
+
+/* snow canvas */
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* ══ SETTINGS LOGIN MODAL ══ */
+#setlogin-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.94);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+#setlogin-overlay.open{display:flex}
+.slm{
+  background:#111;
+  border:1px solid rgba(232,0,29,.25);
+  border-radius:16px;
+  width:100%;max-width:400px;
+  overflow:hidden;
+  transform:translateY(20px) scale(.96);
+  transition:transform .3s cubic-bezier(.16,1,.3,1);
+  position:relative;
+}
+#setlogin-overlay.open .slm{transform:translateY(0) scale(1)}
+
+/* top red bar */
+.slm::before{
+  content:'';display:block;height:3px;
+  background:linear-gradient(90deg,transparent,var(--red),var(--gold),var(--red),transparent);
+}
+.slm-head{
+  padding:32px 28px 20px;
+  text-align:center;
+}
+.slm-icon{font-size:46px;display:block;margin-bottom:14px;animation:gate-sword 4s ease-in-out infinite}
+.slm-title{
+  font-family:'Black Ops One',monospace;
+  font-size:20px;letter-spacing:4px;
+  background:linear-gradient(135deg,#fff 30%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:6px;
+}
+.slm-subtitle{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;color:var(--text3);letter-spacing:3px;
+}
+
+/* user info badge after login */
+.slm-user-badge{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(245,196,0,.08);
+  border:1px solid rgba(245,196,0,.2);
+  border-radius:8px;padding:10px 14px;
+  margin:0 28px 16px;
+  font-family:'Share Tech Mono',monospace;font-size:12px;
+}
+.sub-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.sub-num{color:var(--gold);font-weight:700}
+.sub-lbl{font-size:10px;color:var(--text3)}
+
+.slm-body{padding:0 28px 28px}
+
+/* tab switcher */
+.slm-tabs{
+  display:flex;gap:6px;margin-bottom:20px;
+  background:#181818;border-radius:8px;padding:4px;
+}
+.slm-tab{
+  flex:1;padding:9px 8px;border:none;border-radius:6px;
+  background:transparent;color:var(--text3);
+  font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:2px;
+  cursor:pointer;transition:all .2s;
+}
+.slm-tab.active{background:#0a0a0a;color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.slm-tab:hover:not(.active){color:var(--text2)}
+
+.slm-panel{display:none}
+.slm-panel.show{display:block}
+
+/* fields */
+.slm-field{margin-bottom:14px}
+.slm-field label{
+  display:block;font-family:'Share Tech Mono',monospace;
+  font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;
+}
+.slm-field input{
+  width:100%;background:#181818;
+  border:1px solid rgba(232,0,29,.18);border-radius:8px;
+  color:var(--text);font-family:'Share Tech Mono',monospace;font-size:13px;
+  padding:12px 14px;outline:none;transition:all .2s;
+}
+.slm-field input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(232,0,29,.1)}
+.slm-field input::placeholder{color:var(--text3)}
+.slm-pw-wrap{position:relative}
+.slm-pw-wrap input{padding-right:42px}
+.slm-eye{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--text3);cursor:pointer;font-size:15px;
+  transition:color .15s;line-height:1;
+}
+.slm-eye:hover{color:var(--red)}
+
+.slm-btn{
+  width:100%;padding:13px;border:none;border-radius:8px;
+  font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2.5px;
+  cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
+}
+.slm-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .2s}
+.slm-btn:hover:not(:disabled)::before{opacity:1}
+.slm-btn:hover:not(:disabled){transform:translateY(-2px)}
+.slm-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.slm-btn-red{
+  background:linear-gradient(135deg,#880011,var(--red));
+  color:#fff;box-shadow:0 4px 18px rgba(232,0,29,.3);
+}
+.slm-btn-red:hover:not(:disabled){box-shadow:0 8px 28px rgba(232,0,29,.5)}
+.slm-btn-gold{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#000;box-shadow:0 4px 18px rgba(245,196,0,.25);
+}
+.slm-btn-gold:hover:not(:disabled){box-shadow:0 8px 28px rgba(245,196,0,.4)}
+.slm-btn-purple{
+  background:linear-gradient(135deg,#5500aa,var(--purple));
+  color:#fff;box-shadow:0 4px 18px rgba(176,64,255,.25);
+}
+
+.slm-alert{
+  margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:11px;
+  min-height:16px;text-align:center;
+}
+.slm-divider{
+  display:flex;align-items:center;gap:10px;margin:16px 0;
+  font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px;
+}
+.slm-divider::before,.slm-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+
+/* open settings btn from inside settings overlay */
+.settings-enter-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:14px;border:none;border-radius:8px;margin-top:8px;
+  background:linear-gradient(135deg,#880011,var(--red));
+  color:#fff;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2.5px;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 18px rgba(232,0,29,.3);
+}
+.settings-enter-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,0,29,.5)}
+
+/* logout button in settings topbar */
+.sw-logout{
+  background:rgba(232,0,29,.1);border:1px solid rgba(232,0,29,.25);
+  border-radius:8px;padding:9px 14px;
+  font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:2px;
+  color:var(--red2);cursor:pointer;transition:all .15s;
+}
+.sw-logout:hover{background:rgba(232,0,29,.2);border-color:var(--red)}
+
+/* logged in user strip in settings */
+.sw-user-strip{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(245,196,0,.07);border:1px solid rgba(245,196,0,.15);
+  border-radius:8px;padding:10px 16px;margin-bottom:28px;
+}
+.sw-user-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1.4s infinite;flex-shrink:0}
+.sw-user-info{flex:1}
+.sw-user-num{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--gold)}
+.sw-user-role{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px;margin-top:1px}
+.sw-user-logout{
+  background:none;border:1px solid rgba(232,0,29,.2);border-radius:6px;
+  color:var(--red2);font-family:'Share Tech Mono',monospace;font-size:9px;
+  padding:5px 12px;cursor:pointer;transition:all .15s;
+}
+.sw-user-logout:hover{background:rgba(232,0,29,.12);border-color:var(--red)}
+
+/* ══ GATE (login/pair screen) ══ */
+#gate{
+  position:fixed;inset:0;z-index:300;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  overflow-y:auto;
+}
+/* ── gate hero top ── */
+.gate-hero{
+  width:100%;text-align:center;
+  padding:48px 20px 32px;
+  background:linear-gradient(180deg,rgba(232,0,29,.06) 0%,transparent 100%);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.gate-hero::after{
+  content:'';position:absolute;bottom:0;left:10%;right:10%;
+  height:1px;background:linear-gradient(90deg,transparent,var(--red),var(--gold),var(--red),transparent);
+}
+.gate-icon{
+  font-size:72px;display:block;margin:0 auto 16px;
+  animation:gate-sword 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 30px rgba(232,0,29,.6)) drop-shadow(0 0 60px rgba(245,196,0,.3));
+}
+@keyframes gate-sword{
+  0%,100%{transform:rotate(-8deg) translateY(0);filter:drop-shadow(0 0 24px rgba(232,0,29,.5))}
+  50%{transform:rotate(8deg) translateY(-12px);filter:drop-shadow(0 0 40px rgba(245,196,0,.7))}
+}
+.gate-title{
+  font-family:'Black Ops One',monospace;
+  font-size:clamp(28px,8vw,52px);
+  letter-spacing:8px;
+  background:linear-gradient(135deg,#fff 30%,var(--gold) 60%,var(--red) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+}
+.gate-tagline{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;color:var(--text2);letter-spacing:3px;
+  margin-bottom:20px;
+}
+.gate-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}
+.gchip{
+  padding:4px 12px;border-radius:100px;
+  font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;
+}
+.gc-r{background:rgba(232,0,29,.12);border:1px solid rgba(232,0,29,.3);color:#ff4455}
+.gc-g{background:var(--gold3);border:1px solid rgba(245,196,0,.25);color:var(--gold)}
+.gc-c{background:var(--cyan3);border:1px solid rgba(0,212,255,.2);color:var(--cyan)}
+.gc-gr{background:var(--green3);border:1px solid rgba(0,230,118,.2);color:var(--green)}
+
+/* ── gate action buttons row ── */
+.gate-actions{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  padding:24px 20px 0;
+  width:100%;max-width:600px;
+}
+.ga-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:12px 20px;border-radius:8px;
+  font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;
+  border:none;cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.ga-btn:hover{transform:translateY(-3px)}
+.ga-deploy{
+  background:linear-gradient(135deg,#aa0015,var(--red));
+  color:#fff;box-shadow:0 4px 20px rgba(232,0,29,.4);
+  font-size:10px;padding:13px 24px;
+}
+.ga-deploy:hover{box-shadow:0 8px 32px rgba(232,0,29,.6)}
+.ga-settings{background:rgba(255,255,255,.07);border:1px solid var(--border2);color:var(--text2)}
+.ga-settings:hover{border-color:var(--red);color:var(--text)}
+.ga-coin{background:linear-gradient(135deg,#6600aa,var(--purple));color:#fff;box-shadow:0 4px 14px rgba(176,64,255,.3)}
+.ga-coin:hover{box-shadow:0 8px 24px rgba(176,64,255,.5)}
+.ga-dash{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000}
+.ga-dash:hover{box-shadow:0 8px 24px rgba(245,196,0,.4)}
+
+/* ── pair section ── */
+.gate-pair-box{
+  width:100%;max-width:480px;
+  padding:28px 24px 0;
+}
+.pair-section-title{
+  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:3px;
+  color:var(--red);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.pair-section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.pair-info-note{
+  display:flex;gap:10px;align-items:flex-start;
+  background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.18);
+  border-radius:8px;padding:12px;margin-bottom:16px;
+  font-size:13px;color:var(--text2);line-height:1.55;
+}
+.pin-icon{font-size:20px;flex-shrink:0}
+.pair-input{
+  width:100%;background:var(--bg3);
+  border:1px solid var(--border);border-radius:8px;
+  color:var(--text);font-family:'Share Tech Mono',monospace;font-size:14px;
+  padding:13px 16px;outline:none;transition:border-color .2s;margin-bottom:12px;
+}
+.pair-input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(232,0,29,.12)}
+.pair-input::placeholder{color:var(--text3)}
+.pair-deploy-btn{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:linear-gradient(135deg,#880011,var(--red),#cc001a);
+  color:#fff;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2.5px;
+  cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
+}
+.pair-deploy-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .2s}
+.pair-deploy-btn:hover::before{opacity:1}
+.pair-deploy-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,0,29,.5)}
+.pair-deploy-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.pair-msg{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  margin-top:10px;min-height:16px;text-align:center;display:none;
+}
+.otp-card{
+  background:var(--bg3);border:2px solid var(--gold);
+  border-radius:12px;padding:20px;margin-top:16px;
+  text-align:center;display:none;
+  box-shadow:0 0 28px rgba(245,196,0,.15);
+}
+.otp-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:3px;margin-bottom:8px}
+.otp-digits{
+  font-family:'Orbitron',monospace;font-size:28px;font-weight:900;
+  letter-spacing:10px;color:var(--gold);
+  text-shadow:0 0 20px rgba(245,196,0,.5);
+}
+.otp-steps-list{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.otp-step-row{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;background:var(--bg2);border-radius:6px;
+  font-size:12px;color:var(--text2);text-align:left;
+}
+.sn{
+  width:20px;height:20px;border-radius:50%;background:var(--red);
+  color:#fff;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+/* admin login for dashboard */
+.gate-login-box{
+  width:100%;max-width:400px;padding:28px 24px;
+  display:none;
+}
+.gl-title{
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:3px;
+  color:var(--gold);margin-bottom:18px;
+  display:flex;align-items:center;gap:8px;
+}
+.gl-title::after{content:'';flex:1;height:1px;background:rgba(245,196,0,.2)}
+.gl-field{margin-bottom:14px}
+.gl-field label{display:block;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.gl-field input{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;
+  color:var(--text);font-family:'Share Tech Mono',monospace;font-size:13px;
+  padding:11px 14px;outline:none;transition:border-color .2s;
+}
+.gl-field input:focus{border-color:var(--gold)}
+.gl-field input::placeholder{color:var(--text3)}
+.pw-row{position:relative}
+.pw-row input{padding-right:40px}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:15px;transition:color .15s}
+.eye-btn:hover{color:var(--red)}
+.gl-btn{
+  width:100%;padding:12px;border:none;border-radius:8px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#000;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;
+  cursor:pointer;transition:all .2s;
+}
+.gl-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,196,0,.35)}
+.gl-alert{margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:11px;min-height:16px}
+.gate-toggle-row{
+  display:flex;justify-content:center;gap:10px;margin-top:20px;padding-bottom:40px;
+}
+.gate-toggle{
+  background:none;border:1px solid var(--border2);border-radius:6px;
+  color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:10px;
+  padding:7px 16px;cursor:pointer;transition:all .15s;
+}
+.gate-toggle:hover{border-color:var(--red);color:var(--text2)}
+.gate-toggle.on{border-color:var(--red);color:var(--red)}
+
+/* ══ SETTINGS MODAL (full screen) ══ */
+#settings-overlay{
+  position:fixed;inset:0;z-index:400;
+  background:rgba(0,0,0,.92);
+  backdrop-filter:blur(16px);
+  display:none;
+  overflow-y:auto;
+}
+#settings-overlay.open{display:block}
+.settings-wrap{
+  max-width:760px;margin:0 auto;
+  padding:60px 20px 80px;
+}
+.sw-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:36px;
+}
+.sw-title{
+  font-family:'Black Ops One',monospace;
+  font-size:24px;letter-spacing:4px;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.sw-close{
+  background:rgba(255,255,255,.06);border:1px solid var(--border2);
+  border-radius:8px;padding:9px 16px;
+  font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;
+  color:var(--text2);cursor:pointer;transition:all .15s;
+}
+.sw-close:hover{border-color:var(--red);color:var(--red)}
+
+/* ── settings section ── */
+.sset{margin-bottom:28px}
+.sset-label{
+  font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--red);letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:14px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.sset-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sset-grid.wide{grid-template-columns:1fr}
+@media(max-width:600px){.sset-grid{grid-template-columns:1fr}}
+
+/* ── setting card ── */
+.sc{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r);padding:18px;
+  transition:border-color .2s;
+}
+.sc:hover{border-color:rgba(232,0,29,.25)}
+.sc-icon{font-size:24px;margin-bottom:10px;display:block}
+.sc-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+.sc-desc{font-size:11px;color:var(--text3);margin-bottom:12px;line-height:1.4}
+.sc-input{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;
+  color:var(--text);font-family:'Share Tech Mono',monospace;font-size:12px;
+  padding:10px 13px;outline:none;transition:border-color .2s;
+}
+.sc-input:focus{border-color:var(--red)}
+.sc-input::placeholder{color:var(--text3)}
+.sc-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:9px 18px;border:none;border-radius:6px;
+  font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:2px;
+  cursor:pointer;transition:all .15s;margin-top:10px;
+}
+.sc-btn:hover{transform:translateY(-1px)}
+.scb-r{background:linear-gradient(135deg,#880011,var(--red));color:#fff;box-shadow:0 3px 12px rgba(232,0,29,.3)}
+.scb-g{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#000;box-shadow:0 3px 12px rgba(245,196,0,.25)}
+.scb-c{background:linear-gradient(135deg,#0088aa,var(--cyan));color:#000}
+.scb-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border2);color:var(--text2)}
+.scb-ghost:hover{border-color:var(--red);color:var(--red)}
+.sc-alert{
+  margin-top:8px;font-family:'Share Tech Mono',monospace;font-size:10px;
+  min-height:16px;
+}
+.sc-alert.ok{color:var(--green)}
+.sc-alert.err{color:var(--red2)}
+.sc-alert.info{color:var(--cyan)}
+
+/* ── mode selector ── */
+.mode-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.mode-opt{
+  flex:1;min-width:90px;
+  padding:14px 10px;border:1.5px solid var(--border2);
+  border-radius:8px;background:var(--bg3);
+  text-align:center;cursor:pointer;transition:all .18s;
+}
+.mode-opt .mico{font-size:22px;display:block;margin-bottom:5px}
+.mode-opt .mlbl{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--text2)}
+.mode-opt:hover{border-color:rgba(232,0,29,.4)}
+.mode-opt.sel{background:rgba(232,0,29,.1);border-color:var(--red)}
+.mode-opt.sel .mlbl{color:var(--red)}
+
+/* ── logo preview ── */
+.logo-preview-img{
+  width:72px;height:72px;border-radius:10px;
+  object-fit:cover;border:1px solid var(--border2);
+  margin-top:10px;display:none;
+}
+.logo-url-wrap{display:flex;gap:8px;align-items:flex-end}
+.logo-url-wrap .sc-input{flex:1}
+
+/* ── current config display ── */
+.cfg-display{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:8px;
+  padding:16px;font-family:'Share Tech Mono',monospace;font-size:12px;
+  color:var(--text2);line-height:2;
+}
+.cfg-row{display:flex;gap:8px;align-items:center}
+.cfg-key{color:var(--text3);min-width:110px;font-size:10px;letter-spacing:1px}
+.cfg-val{color:var(--text);font-weight:700}
+.cfg-val.green{color:var(--green)}
+.cfg-val.gold{color:var(--gold)}
+.cfg-val.cyan{color:var(--cyan)}
+.cfg-val.red{color:var(--red2)}
+
+/* ── toggle switch ── */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-left{}
+.toggle-name{font-size:14px;font-weight:700;color:var(--text)}
+.toggle-desc{font-size:11px;color:var(--text3);margin-top:2px}
+.toggle-sw{
+  position:relative;width:44px;height:24px;flex-shrink:0;cursor:pointer;
+}
+.toggle-sw input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{
+  position:absolute;inset:0;border-radius:12px;
+  background:var(--bg4);border:1px solid var(--border2);
+  transition:all .25s;
+}
+.toggle-sw input:checked+.toggle-track{background:var(--red);border-color:var(--red);box-shadow:0 0 8px rgba(232,0,29,.4)}
+.toggle-knob{
+  position:absolute;top:3px;left:3px;
+  width:16px;height:16px;border-radius:50%;background:#fff;
+  transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.4);
+}
+.toggle-sw input:checked~.toggle-knob{transform:translateX(20px)}
+
+/* ── password ── */
+.pw-wrap{position:relative}
+.pw-wrap .sc-input{padding-right:40px}
+.pw-eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;transition:color .15s}
+.pw-eye:hover{color:var(--red)}
+
+/* ── admins table ── */
+.stbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border2);margin-top:12px}
+stbl{width:100%;border-collapse:collapse;font-size:12px}
+.stbl{width:100%;border-collapse:collapse;font-size:12px}
+.stbl thead th{background:var(--bg3);padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);text-align:left;border-bottom:1px solid var(--border2)}
+.stbl tbody td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text);vertical-align:middle}
+.stbl tbody tr:last-child td{border-bottom:none}
+.stbl tbody tr:hover td{background:rgba(232,0,29,.03)}
+.jid-tag{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--gold);background:var(--gold3);border:1px solid rgba(245,196,0,.2);padding:3px 9px;border-radius:100px;display:inline-block}
+
+/* ── plugin cards ── */
+.plug-card{
+  background:var(--bg3);border:1px solid rgba(176,64,255,.15);
+  border-radius:8px;padding:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.plug-card:hover{border-color:rgba(176,64,255,.35)}
+.plug-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.plug-cmds{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--purple)}
+.plug-count{background:var(--purple3);border:1px solid rgba(176,64,255,.25);border-radius:100px;padding:3px 10px;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--purple);flex-shrink:0}
+
+/* ── newsletter ── */
+.nl-jid{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cyan)}
+
+/* ──  alerts inline ── */
+.inline-alert{padding:9px 13px;border-radius:6px;font-family:'Share Tech Mono',monospace;font-size:11px;display:none;margin-top:8px}
+.ia-ok{background:var(--green3);border:1px solid rgba(0,230,118,.2);color:var(--green)}
+.ia-err{background:var(--red3);border:1px solid rgba(232,0,29,.25);color:var(--red2)}
+.ia-info{background:var(--cyan3);border:1px solid rgba(0,212,255,.18);color:var(--cyan)}
+
+/* ══ COIN OVERLAY ══ */
+#coin-overlay{
+  position:fixed;inset:0;z-index:450;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(14px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+#coin-overlay.open{display:flex}
+.coin-modal{
+  background:var(--bg2);border:1px solid rgba(176,64,255,.25);
+  border-radius:14px;width:100%;max-width:380px;overflow:hidden;
+  transform:scale(.94);transition:transform .25s cubic-bezier(.16,1,.3,1);
+}
+#coin-overlay.open .coin-modal{transform:scale(1)}
+.cm-head{
+  padding:26px 24px 18px;text-align:center;
+  background:linear-gradient(135deg,rgba(176,64,255,.12),rgba(245,196,0,.06));
+  border-bottom:1px solid rgba(176,64,255,.15);
+}
+.cm-icon{font-size:50px;display:block;margin-bottom:10px;animation:coin-flip 3.5s ease-in-out infinite}
+@keyframes coin-flip{
+  0%,40%,100%{transform:rotateY(0);filter:drop-shadow(0 0 14px rgba(245,196,0,.5))}
+  20%{transform:rotateY(180deg);filter:drop-shadow(0 0 20px rgba(176,64,255,.6))}
+}
+.cm-title{font-family:'Orbitron',monospace;font-size:15px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cm-sub{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text3);letter-spacing:2px;margin-top:3px}
+.cm-body{padding:20px}
+.cm-welcome{
+  background:linear-gradient(135deg,rgba(245,196,0,.1),rgba(176,64,255,.07));
+  border:1px solid rgba(245,196,0,.25);border-radius:9px;
+  padding:14px;text-align:center;margin-bottom:14px;
+  animation:glow-gold 2.5s ease-in-out infinite;
+}
+@keyframes glow-gold{0%,100%{box-shadow:0 0 0 0 rgba(245,196,0,.25)}50%{box-shadow:0 0 14px 3px rgba(245,196,0,.1)}}
+.cm-w-t{font-size:15px;font-weight:700;color:var(--gold);margin-bottom:3px}
+.cm-w-d{font-size:12px;color:var(--text2)}
+.cm-w-d strong{color:var(--green)}
+.cm-w-btn{
+  width:100%;padding:11px;border:none;border-radius:7px;margin-top:10px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#000;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:2px;
+  cursor:pointer;transition:all .2s;
+}
+.cm-w-btn:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(245,196,0,.35)}
+.cm-balance{
+  background:rgba(176,64,255,.08);border:1px solid rgba(176,64,255,.2);
+  border-radius:10px;padding:16px;text-align:center;margin-bottom:12px;
+}
+.cm-bal-l{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text3);letter-spacing:2px;margin-bottom:6px}
+.cm-bal-n{font-family:'Orbitron',monospace;font-size:40px;font-weight:900;color:var(--gold);text-shadow:0 0 24px rgba(245,196,0,.4);line-height:1}
+.cm-bal-u{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--gold2);margin-top:3px}
+.cm-daily{background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.15);border-radius:8px;padding:13px;margin-bottom:12px}
+.cm-d-info{font-size:12px;color:var(--text2);text-align:center;margin-bottom:9px;line-height:1.5}
+.cm-d-info strong{color:var(--green)}
+.cm-d-btn{
+  width:100%;padding:11px;border:none;border-radius:7px;
+  background:linear-gradient(135deg,#005522,var(--green));
+  color:#000;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:1.5px;
+  cursor:pointer;transition:all .2s;
+}
+.cm-d-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,230,118,.3)}
+.cm-d-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.cm-timer{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);text-align:center;margin-top:6px;min-height:14px}
+.cm-log-lbl{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.cm-log{display:flex;flex-direction:column;gap:4px;max-height:110px;overflow-y:auto}
+.cm-log-row{display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg3);border-radius:5px;font-family:'Share Tech Mono',monospace;font-size:10px}
+.cm-log-row .plus{color:var(--green)}
+.cm-log-row .ts{color:var(--text3)}
+.cm-foot{display:flex;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--border2)}
+.cm-close{background:rgba(255,255,255,.05);border:1px solid var(--border2);border-radius:6px;color:var(--text2);font-family:'Share Tech Mono',monospace;font-size:10px;padding:7px 16px;cursor:pointer;transition:all .15s}
+.cm-close:hover{border-color:var(--red);color:var(--red)}
+
+/* ══ TOAST ══ */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:600;
+  padding:11px 18px;border-radius:9px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  transform:translateY(60px);opacity:0;
+  transition:all .3s cubic-bezier(.16,1,.3,1);
+  pointer-events:none;max-width:260px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.t-ok{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.25);color:var(--green)}
+.t-gold{background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.25);color:var(--gold)}
+.t-err{background:rgba(232,0,29,.1);border:1px solid rgba(232,0,29,.25);color:var(--red2)}
+.t-info{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.22);color:var(--cyan)}
+
+/* ── spin ── */
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.15);border-top-color:currentColor;border-radius:50%;animation:sp .65s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ── misc ── */
+.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.w100{width:100%}
+pre.code{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:16px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);overflow-x:auto;line-height:1.8}
+
+@media(max-width:560px){
+  .gate-actions{gap:7px}
+  .ga-btn{padding:10px 14px;font-size:8px;letter-spacing:1px}
+  .ga-deploy{padding:12px 18px;font-size:9px}
 }
-
-/* Vertical Lines */
-.vert-lines {
-  position: absolute; inset: 0;
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 79px,
-    rgba(139,0,0,0.06) 80px
-  );
-}
-
-/* ── INTRO OVERLAY ── */
-#intro {
-  position: fixed; inset: 0; z-index: 1000;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  background: #000;
-  animation: introFade 0.8s ease 3.5s forwards;
-}
-
-@keyframes introFade {
-  to { opacity: 0; pointer-events: none; }
-}
-
-.intro-blade {
-  width: 2px;
-  height: 0;
-  background: linear-gradient(180deg, transparent, var(--crimson), var(--gold), var(--crimson), transparent);
-  animation: bladeSlash 1.2s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s forwards;
-  box-shadow: 0 0 20px var(--crimson), 0 0 40px rgba(220,20,60,0.5);
-}
-
-@keyframes bladeSlash {
-  to { height: 70vh; }
-}
-
-.intro-text-group {
-  position: absolute;
-  text-align: center;
-  opacity: 0;
-  animation: introTextReveal 0.6s ease 1.5s forwards;
-}
-
-@keyframes introTextReveal {
-  from { opacity:0; transform: scale(0.9) translateY(10px); }
-  to   { opacity:1; transform: scale(1)   translateY(0); }
-}
-
-.intro-jp {
-  font-family: serif;
-  font-size: clamp(40px, 8vw, 90px);
-  color: var(--crimson);
-  text-shadow: 0 0 30px var(--crimson), 0 0 60px rgba(220,20,60,0.4);
-  letter-spacing: 0.3em;
-  display: block;
-}
-
-.intro-en {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: clamp(14px, 3vw, 28px);
-  color: var(--gold);
-  letter-spacing: 0.5em;
-  text-transform: uppercase;
-  margin-top: 10px;
-  display: block;
-  text-shadow: 0 0 15px var(--gold);
-}
-
-.intro-sub {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.3em;
-  margin-top: 15px;
-  animation: blink 1s infinite;
-}
-
-@keyframes blink { 50% { opacity: 0; } }
-
-/* ── MAIN LAYOUT ── */
-#app {
-  position: relative; z-index: 10;
-  min-height: 100vh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 20px;
-  opacity: 0;
-  animation: appReveal 1s ease 4s forwards;
-}
-
-@keyframes appReveal {
-  to { opacity: 1; }
-}
-
-/* ── HEADER ── */
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 0 30px;
-  border-bottom: 1px solid rgba(201,168,76,0.15);
-  position: relative;
-}
-
-header::after {
-  content: '';
-  position: absolute; bottom: -1px; left: 0;
-  width: 200px; height: 1px;
-  background: linear-gradient(90deg, var(--gold), transparent);
-}
-
-.header-logo {
-  display: flex; align-items: center; gap: 15px;
-}
-
-.logo-circle {
-  position: relative;
-  width: 70px; height: 70px;
-}
-
-.logo-circle img {
-  width: 100%; height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  position: relative; z-index: 2;
-  border: 2px solid var(--crimson);
-}
-
-.logo-ring {
-  position: absolute; inset: -4px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  animation: ringPulse 3s ease-in-out infinite;
-}
-
-.logo-ring2 {
-  position: absolute; inset: -10px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,168,76,0.3);
-  animation: ringPulse 3s ease-in-out infinite 1.5s;
-}
-
-@keyframes ringPulse {
-  0%,100%{ transform: scale(1); opacity: 0.8; }
-  50%    { transform: scale(1.05); opacity: 0.4; }
-}
-
-.brand-title {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: clamp(16px, 2.5vw, 22px);
-  color: var(--gold);
-  text-shadow: 0 0 20px var(--glow-gold);
-  line-height: 1.2;
-}
-
-.brand-sub {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 0.3em;
-  margin-top: 3px;
-}
-
-.header-status {
-  display: flex; align-items: center; gap: 20px;
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 11px;
-}
-
-.status-dot {
-  display: flex; align-items: center; gap: 6px;
-  color: #00ff88;
-}
-
-.status-dot::before {
-  content: '';
-  width: 6px; height: 6px;
-  background: #00ff88;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #00ff88;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse { 50% { opacity: 0.4; } }
-
-.version-tag {
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: 3px;
-}
-
-/* ── MAIN CONTENT ── */
-main {
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 30px;
-  padding: 40px 0;
-  align-items: start;
-}
-
-@media (max-width: 900px) {
-  main { grid-template-columns: 1fr; }
-  .commands-section { order: 2; }
-  .pair-section { order: 1; }
-}
-
-/* ── PAIR SECTION ── */
-.pair-section {
-  display: flex; flex-direction: column; gap: 20px;
-}
-
-.section-label {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 10px;
-  color: var(--crimson);
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-}
-
-.blade-divider {
-  display: flex; align-items: center; gap: 10px;
-  margin: 5px 0 20px;
-}
-
-.blade-divider::before, .blade-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--crimson), transparent);
-}
-
-.blade-divider-icon { color: var(--gold); font-size: 14px; }
-
-/* Pair Card */
-.pair-card {
-  background: var(--panel);
-  border: 1px solid rgba(220,20,60,0.2);
-  border-radius: 4px;
-  padding: 30px;
-  position: relative;
-  overflow: hidden;
-}
-
-.pair-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), var(--crimson), transparent);
-}
-
-.pair-card::after {
-  content: '侍';
-  position: absolute; bottom: -20px; right: 10px;
-  font-size: 120px;
-  font-family: serif;
-  color: rgba(139,0,0,0.05);
-  pointer-events: none;
-  line-height: 1;
-}
-
-.pair-title {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 18px;
-  color: var(--gold);
-  margin-bottom: 8px;
-}
-
-.pair-desc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-bottom: 25px;
-  font-family: 'Rajdhani', sans-serif;
-}
-
-/* Input */
-.input-wrap {
-  position: relative;
-  margin-bottom: 15px;
-}
-
-.input-prefix {
-  position: absolute; left: 0; top: 0; bottom: 0;
-  display: flex; align-items: center;
-  padding: 0 15px;
-  color: var(--crimson);
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 13px;
-  border-right: 1px solid rgba(220,20,60,0.2);
-  z-index: 1;
-}
-
-.pair-input {
-  width: 100%;
-  height: 52px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(220,20,60,0.25);
-  border-radius: 3px;
-  color: var(--text);
-  padding: 0 15px 0 70px;
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 15px;
-  letter-spacing: 0.1em;
-  transition: 0.3s;
-  outline: none;
-}
-
-.pair-input::placeholder { color: var(--muted); letter-spacing: 0.05em; }
-
-.pair-input:focus {
-  border-color: var(--crimson);
-  box-shadow: 0 0 0 1px rgba(220,20,60,0.3), inset 0 0 15px rgba(220,20,60,0.05);
-}
-
-/* Submit Btn */
-.pair-btn {
-  width: 100%;
-  height: 52px;
-  background: linear-gradient(135deg, var(--blood) 0%, var(--crimson) 50%, var(--blood) 100%);
-  border: 1px solid var(--crimson);
-  color: #fff;
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  cursor: pointer;
-  border-radius: 3px;
-  transition: 0.3s;
-  position: relative;
-  overflow: hidden;
-  text-transform: uppercase;
-}
-
-.pair-btn::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
-  transform: translateX(-100%);
-  transition: 0.5s;
-}
-
-.pair-btn:hover::before { transform: translateX(100%); }
-
-.pair-btn:hover {
-  box-shadow: 0 0 25px var(--glow-red), 0 0 50px rgba(220,20,60,0.2);
-  transform: translateY(-2px);
-}
-
-.pair-btn:active { transform: translateY(0); }
-
-/* Result Box */
-#pair-result { margin-top: 20px; }
-
-.code-display {
-  background: #000;
-  border: 1px solid rgba(201,168,76,0.3);
-  border-radius: 3px;
-  padding: 20px;
-  text-align: center;
-}
-
-.code-label {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 0.4em;
-  margin-bottom: 12px;
-}
-
-.code-value {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 28px;
-  color: var(--gold);
-  letter-spacing: 0.3em;
-  text-shadow: 0 0 20px var(--gold), 0 0 40px rgba(201,168,76,0.4);
-  margin-bottom: 15px;
-  animation: codeGlow 2s ease-in-out infinite;
-}
-
-@keyframes codeGlow {
-  0%,100%{ text-shadow: 0 0 20px var(--gold); }
-  50%    { text-shadow: 0 0 35px var(--gold), 0 0 60px rgba(201,168,76,0.6); }
-}
-
-.copy-btn {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  padding: 8px 25px;
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: 0.3s;
-  text-transform: uppercase;
-}
-
-.copy-btn:hover {
-  background: var(--gold);
-  color: #000;
-  box-shadow: 0 0 15px var(--glow-gold);
-}
-
-.msg-error { color: var(--crimson); font-family: 'Share Tech Mono', monospace; font-size: 12px; text-align:center; padding: 15px; }
-.msg-loading { color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: 12px; text-align: center; padding: 15px; }
-
-/* ── COMMANDS SECTION ── */
-.commands-section {
-  display: flex; flex-direction: column; gap: 15px;
-}
-
-.cmd-header {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 14px;
-  color: var(--gold);
-  text-align: center;
-  padding: 15px;
-  border: 1px solid rgba(201,168,76,0.2);
-  border-radius: 3px;
-  background: rgba(201,168,76,0.03);
-  text-shadow: 0 0 15px var(--gold);
-  letter-spacing: 0.1em;
-  position: relative;
-}
-
-.cmd-header::before { content: '⚔️ '; }
-.cmd-header::after { content: ' ⚔️'; }
-
-/* Command Group */
-.cmd-group {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  overflow: hidden;
-  position: relative;
-  transition: 0.3s;
-}
-
-.cmd-group:hover {
-  border-color: rgba(220,20,60,0.3);
-}
-
-.cmd-group-title {
-  display: flex; align-items: center; gap: 10px;
-  padding: 12px 15px;
-  background: rgba(220,20,60,0.05);
-  border-bottom: 1px solid var(--border);
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.25em;
-  color: var(--crimson);
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.cmd-group-title .icon { font-size: 14px; }
-
-.cmd-list {
-  padding: 8px 0;
-}
-
-.cmd-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 8px 15px;
-  transition: 0.2s;
-  cursor: default;
-}
-
-.cmd-item:hover {
-  background: rgba(220,20,60,0.05);
-}
-
-.cmd-emoji { font-size: 14px; width: 20px; text-align: center; }
-
-.cmd-code {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 12px;
-  color: var(--gold);
-  background: rgba(201,168,76,0.08);
-  padding: 2px 8px;
-  border-radius: 2px;
-  border: 1px solid rgba(201,168,76,0.15);
-  min-width: 90px;
-}
-
-.cmd-desc {
-  font-size: 12px;
-  color: var(--muted);
-  font-family: 'Rajdhani', sans-serif;
-}
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid rgba(201,168,76,0.1);
-  padding: 20px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 0.2em;
-}
-
-footer::before {
-  content: '';
-  position: absolute; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.1;
-}
-
-.footer-brand { color: var(--gold); }
-
-/* ── MUSIC BTN ── */
-.music-btn {
-  position: fixed; bottom: 25px; right: 25px;
-  width: 45px; height: 45px;
-  background: transparent;
-  border: 1px solid var(--crimson);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--crimson);
-  cursor: pointer;
-  z-index: 100;
-  transition: 0.3s;
-  font-size: 14px;
-}
-
-.music-btn:hover {
-  background: var(--crimson);
-  color: #fff;
-  box-shadow: 0 0 20px var(--glow-red);
-}
-
-/* ── CORNER DECO ── */
-.corner-deco {
-  position: fixed;
-  width: 60px; height: 60px;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.corner-deco::before, .corner-deco::after {
-  content: '';
-  position: absolute;
-  background: var(--crimson);
-}
-
-.corner-tl { top: 15px; left: 15px; }
-.corner-tl::before { width: 2px; height: 40px; top: 0; left: 0; }
-.corner-tl::after  { width: 40px; height: 2px; top: 0; left: 0; }
-
-.corner-tr { top: 15px; right: 15px; }
-.corner-tr::before { width: 2px; height: 40px; top: 0; right: 0; }
-.corner-tr::after  { width: 40px; height: 2px; top: 0; right: 0; }
-
-.corner-bl { bottom: 15px; left: 15px; }
-.corner-bl::before { width: 2px; height: 40px; bottom: 0; left: 0; }
-.corner-bl::after  { width: 40px; height: 2px; bottom: 0; left: 0; }
-
-.corner-br { bottom: 15px; right: 15px; }
-.corner-br::before { width: 2px; height: 40px; bottom: 0; right: 0; }
-.corner-br::after  { width: 40px; height: 2px; bottom: 0; right: 0; }
-
-/* Collapsed group */
-.cmd-list.collapsed { display: none; }
-
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 
-<!-- BG VIDEO -->
-<video class="bg-video" autoplay muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0.18;">
-  <source src="https://files.catbox.moe/dlcamg.mp4" type="video/mp4">
-</video>
+<!-- ══════════════════════════════════════
+  GATE — Main landing / pair screen
+══════════════════════════════════════ -->
+<div id="gate">
 
-<!-- BACKGROUND SCENE -->
-<div class="bg-scene">
-  <div class="bg-gradient"></div>
-  <div class="vert-lines"></div>
-  <div class="kanji-bg" id="kanjiBg"></div>
-  <div class="embers" id="embers"></div>
+  <!-- Hero -->
+  <div class="gate-hero">
+    <span class="gate-icon">⚔️</span>
+    <div class="gate-title">SAMURAI XMD</div>
+    <div class="gate-tagline">Fast, Secure & Powerful WhatsApp Automation</div>
+    <div class="gate-chips">
+      <span class="gchip gc-r">⚡ Multi-Session</span>
+      <span class="gchip gc-g">🛡️ MongoDB</span>
+      <span class="gchip gc-c">🤖 AI Powered</span>
+      <span class="gchip gc-gr">🔌 Plugin System</span>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="gate-actions">
+    <button class="ga-btn ga-deploy" onclick="showPair()">🚀 DEPLOY NOW</button>
+    <button class="ga-btn ga-settings" onclick="openSettings()">⚙️ SETTINGS</button>
+    <button class="ga-btn ga-coin" onclick="openCoin()">💰 COIN</button>
+    <a class="ga-btn ga-dash" href="#" onclick="showLogin();return false">📊 DASHBOARD</a>
+  </div>
+
+  <!-- PAIR section -->
+  <div class="gate-pair-box" id="pair-section">
+    <div class="pair-section-title">📱 DEPLOY YOUR BOT</div>
+    <div class="pair-info-note">
+      <span class="pin-icon">✅</span>
+      <div><strong style="color:var(--cyan);display:block;margin-bottom:3px">No login required to pair!</strong>
+      Enter your WhatsApp number and get a pairing code instantly.</div>
+    </div>
+    <input class="pair-input" id="pair-num" type="tel" placeholder="94712345678  (with country code)">
+    <button class="pair-deploy-btn" id="pair-btn" onclick="doPair()">🚀 GET PAIRING CODE NOW</button>
+    <div class="pair-msg" id="pair-msg"></div>
+    <div class="otp-card" id="otp-card">
+      <div class="otp-lbl">⚔ PAIRING CODE</div>
+      <div class="otp-digits" id="otp-digits">--------</div>
+      <div class="otp-steps-list">
+        <div class="otp-step-row"><span class="sn">1</span>Open <b>WhatsApp</b> on your phone</div>
+        <div class="otp-step-row"><span class="sn">2</span>Settings → <b>Linked Devices</b> → Link a Device</div>
+        <div class="otp-step-row"><span class="sn">3</span>Tap <b>"Link with phone number instead"</b></div>
+        <div class="otp-step-row"><span class="sn">4</span>Enter the code above ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard login section (hidden initially) -->
+  <div class="gate-login-box" id="login-section">
+    <div class="gl-title">📊 DASHBOARD ACCESS</div>
+    <div class="gl-field"><label>WhatsApp Number</label>
+      <input id="l-num" type="tel" placeholder="94712345678">
+    </div>
+    <div class="gl-field"><label>Session Password</label>
+      <div class="pw-row">
+        <input id="l-pw" type="password" placeholder="Your session password">
+        <button class="eye-btn" onclick="toggleEye('l-pw',this)">👁</button>
+      </div>
+    </div>
+    <button class="gl-btn" onclick="doLogin()">⚔ ACCESS DASHBOARD</button>
+    <div class="gl-alert" id="l-alert"></div>
+    <div style="text-align:center;margin-top:12px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3)">
+      Admin? <a style="color:var(--gold);cursor:pointer" onclick="showAdminLogin()">Admin key login →</a>
+    </div>
+    <!-- Admin key login -->
+    <div id="admin-key-section" style="display:none;margin-top:16px">
+      <div class="gl-field"><label>Admin Key</label>
+        <input id="l-akey" type="password" placeholder="Master admin key">
+      </div>
+      <button class="gl-btn" style="background:linear-gradient(135deg,#6600aa,var(--purple));color:#fff" onclick="doAdminLogin()">👑 ADMIN LOGIN</button>
+      <div class="gl-alert" id="a-alert"></div>
+    </div>
+  </div>
+
+  <div class="gate-toggle-row">
+    <button class="gate-toggle on" id="tog-pair" onclick="showPair()">📱 Pair Bot</button>
+    <button class="gate-toggle" id="tog-dash" onclick="showLogin()">🏠 Dashboard</button>
+  </div>
+
 </div>
 
-<!-- CORNER DECORATIONS -->
-<div class="corner-deco corner-tl"></div>
-<div class="corner-deco corner-tr"></div>
-<div class="corner-deco corner-bl"></div>
-<div class="corner-deco corner-br"></div>
+<!-- ══════════════════════════════════════
+  SETTINGS OVERLAY (full-screen modal)
+══════════════════════════════════════ -->
+<div id="settings-overlay">
+  <div class="settings-wrap">
+    <div class="sw-topbar">
+      <div class="sw-title">⚙️ SETTINGS</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="sw-logout" onclick="doLogout()">⏻ LOGOUT</button>
+        <button class="sw-close" onclick="closeSettings()">✕ CLOSE</button>
+      </div>
+    </div>
 
-<!-- INTRO -->
-<div id="intro">
-  <div class="intro-blade"></div>
-  <div class="intro-text-group">
-    <span class="intro-jp">侍</span>
-    <span class="intro-en">DARK SAMURAI MD</span>
-    <div class="intro-sub">INITIALIZING SYSTEM...</div>
+    <!-- User strip -->
+    <div class="sw-user-strip">
+      <div class="sw-user-dot"></div>
+      <div class="sw-user-info">
+        <div class="sw-user-num" id="sw-user-num">+94712345678</div>
+        <div class="sw-user-role" id="sw-user-role">AUTHENTICATED USER</div>
+      </div>
+      <button class="sw-user-logout" onclick="doLogout()">LOGOUT</button>
+    </div>
+
+    <!-- ① Bot Identity -->
+    <div class="sset">
+      <div class="sset-label">🤖 Bot Identity</div>
+      <div class="sset-grid">
+
+        <!-- Bot Name -->
+        <div class="sc">
+          <span class="sc-icon">🤖</span>
+          <div class="sc-title">Bot Display Name</div>
+          <div class="sc-desc">Name shown in bot messages and menus</div>
+          <input class="sc-input" id="s-name" type="text" placeholder="SAMURAI XMD" maxlength="40">
+          <button class="sc-btn scb-g" onclick="saveSetting('botName','s-name','a-name')">💾 SAVE NAME</button>
+          <div class="sc-alert" id="a-name"></div>
+        </div>
+
+        <!-- Bot Logo -->
+        <div class="sc">
+          <span class="sc-icon">🖼️</span>
+          <div class="sc-title">Bot Logo Image</div>
+          <div class="sc-desc">Image URL shown in bot menus (https://…)</div>
+          <div class="logo-url-wrap">
+            <input class="sc-input" id="s-logo" type="url" placeholder="https://i.ibb.co/…">
+          </div>
+          <div class="flex mt8">
+            <button class="sc-btn scb-c" onclick="saveSetting('logo','s-logo','a-logo')">💾 SAVE</button>
+            <button class="sc-btn scb-ghost" onclick="previewLogo()">👁 PREVIEW</button>
+          </div>
+          <img id="logo-prev" class="logo-preview-img">
+          <div class="sc-alert" id="a-logo"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ② Response Mode -->
+    <div class="sset">
+      <div class="sset-label">📱 Response Mode</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <div class="sc-title">How the bot sends interactive menus</div>
+          <div class="sc-desc">Poll mode uses WhatsApp polls. Button mode sends button messages. Number mode lets users type a number to choose.</div>
+          <div class="mode-row" id="mode-row">
+            <div class="mode-opt sel" data-m="poll" onclick="selMode(this)">
+              <span class="mico">📊</span><span class="mlbl">POLL</span>
+            </div>
+            <div class="mode-opt" data-m="button" onclick="selMode(this)">
+              <span class="mico">🔘</span><span class="mlbl">BUTTON</span>
+            </div>
+            <div class="mode-opt" data-m="number" onclick="selMode(this)">
+              <span class="mico">🔢</span><span class="mlbl">NUMBER</span>
+            </div>
+          </div>
+          <button class="sc-btn scb-r mt12" onclick="saveMode()">💾 SAVE MODE</button>
+          <div class="sc-alert" id="a-mode"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ Auto Features -->
+    <div class="sset">
+      <div class="sset-label">⚡ Auto Features</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <div class="toggle-name">👁 Auto View Status</div>
+              <div class="toggle-desc">Automatically view all WhatsApp statuses</div>
+            </div>
+            <label class="toggle-sw">
+              <input type="checkbox" id="tog-viewstatus" checked onchange="saveToggle('autoViewStatus',this)">
+              <div class="toggle-track"></div>
+              <div class="toggle-knob"></div>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <div class="toggle-name">❤️ Auto Like Status</div>
+              <div class="toggle-desc">Auto-react to statuses with random emoji</div>
+            </div>
+            <label class="toggle-sw">
+              <input type="checkbox" id="tog-likestatus" checked onchange="saveToggle('autoLikeStatus',this)">
+              <div class="toggle-track"></div>
+              <div class="toggle-knob"></div>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <div class="toggle-name">⌨️ Auto Recording</div>
+              <div class="toggle-desc">Show "recording..." while bot is processing</div>
+            </div>
+            <label class="toggle-sw">
+              <input type="checkbox" id="tog-recording" onchange="saveToggle('autoRecording',this)">
+              <div class="toggle-track"></div>
+              <div class="toggle-knob"></div>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <div class="toggle-name">🔔 Newsletter Reactions</div>
+              <div class="toggle-desc">Auto-react to followed newsletter messages</div>
+            </div>
+            <label class="toggle-sw">
+              <input type="checkbox" id="tog-nlreact" checked onchange="saveToggle('newsletterReact',this)">
+              <div class="toggle-track"></div>
+              <div class="toggle-knob"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ Session Password -->
+    <div class="sset">
+      <div class="sset-label">🔑 Session Password</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <span class="sc-icon">🔑</span>
+          <div class="sc-title">Change Your Password</div>
+          <div class="sc-desc">Each WhatsApp session has its own unique password saved in MongoDB.</div>
+          <div class="pw-wrap mt8">
+            <input class="sc-input" id="pw-old" type="password" placeholder="Current password">
+            <button class="pw-eye" onclick="toggleEye('pw-old',this)">👁</button>
+          </div>
+          <div class="pw-wrap mt8">
+            <input class="sc-input" id="pw-new" type="password" placeholder="New password (min 6 chars)">
+            <button class="pw-eye" onclick="toggleEye('pw-new',this)">👁</button>
+          </div>
+          <div class="pw-wrap mt8">
+            <input class="sc-input" id="pw-con" type="password" placeholder="Confirm new password">
+            <button class="pw-eye" onclick="toggleEye('pw-con',this)">👁</button>
+          </div>
+          <button class="sc-btn scb-r mt12" onclick="changePw()">🔑 CHANGE PASSWORD</button>
+          <div class="sc-alert" id="a-pw"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ Current Config -->
+    <div class="sset">
+      <div class="sset-label">📊 Current Configuration</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <div class="cfg-display" id="cfg-display">
+            <span class="spin"></span> Loading...
+          </div>
+          <div class="flex mt12">
+            <button class="sc-btn scb-ghost" onclick="loadCfg()">⟳ REFRESH</button>
+            <button class="sc-btn scb-ghost" style="color:var(--red2)" onclick="resetCfg()">⚠ RESET ALL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑥ Admins -->
+    <div class="sset" id="admins-section" style="display:none">
+      <div class="sset-label">👑 Bot Admins</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <div class="flex">
+            <input class="sc-input" id="admin-jid" type="text" placeholder="94712345678 or …@s.whatsapp.net" style="flex:1">
+            <button class="sc-btn scb-g" onclick="addAdmin()" style="margin-top:0;flex-shrink:0">ADD</button>
+          </div>
+          <div class="inline-alert" id="a-admin"></div>
+          <div class="stbl-wrap">
+            <table class="stbl">
+              <thead><tr><th>JID</th><th>Action</th></tr></thead>
+              <tbody id="admin-tbody"><tr><td colspan="2" style="padding:16px;text-align:center;color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:11px"><span class="spin"></span></td></tr></tbody>
+            </table>
+          </div>
+          <button class="sc-btn scb-ghost mt8" onclick="loadAdmins()">⟳ REFRESH</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑦ Newsletters -->
+    <div class="sset">
+      <div class="sset-label">📡 Newsletter Reactions</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <div class="sc-desc">Bot will randomly react to messages from these channels with configured emojis.</div>
+          <div class="flex mt12">
+            <input class="sc-input" id="nl-jid" type="text" placeholder="120363406870482392@newsletter" style="flex:2">
+            <input class="sc-input" id="nl-emojis" type="text" placeholder="❤️,🔥,😂" style="flex:1">
+            <button class="sc-btn scb-c" onclick="addNl()" style="margin-top:0;flex-shrink:0">ADD</button>
+          </div>
+          <div class="inline-alert" id="a-nl"></div>
+          <div class="stbl-wrap mt8">
+            <table class="stbl">
+              <thead><tr><th>Channel JID</th><th>Emojis</th><th>Action</th></tr></thead>
+              <tbody id="nl-tbody"><tr><td colspan="3" style="padding:16px;text-align:center;color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:11px"><span class="spin"></span></td></tr></tbody>
+            </table>
+          </div>
+          <button class="sc-btn scb-ghost mt8" onclick="loadNl()">⟳ REFRESH</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑧ Plugins -->
+    <div class="sset">
+      <div class="sset-label">🔌 Loaded Plugins</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <div class="sc-desc">Drop <code style="color:var(--purple);background:var(--purple3);padding:1px 7px;border-radius:4px">.js</code> files into <code style="color:var(--purple);background:var(--purple3);padding:1px 7px;border-radius:4px">plugins/</code> folder and restart the bot.</div>
+          <div id="plugin-list" style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+            <div style="color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:11px;padding:8px"><span class="spin"></span> Loading...</div>
+          </div>
+          <button class="sc-btn scb-ghost mt8" onclick="loadPlugins()">⟳ REFRESH</button>
+        </div>
+        <div class="sc mt8">
+          <div class="sc-title">Plugin Template</div>
+          <pre class="code mt8">// plugins/myplugin.js
+module.exports = {
+  name     : 'My Plugin',
+  commands : ['hello'],
+  description: 'Greets user',
+  handler: async (socket, msg, args, ctx) => {
+    const { sender, botName } = ctx;
+    await socket.sendMessage(sender, {
+      text: \`👋 Hello from \${botName}!\`
+    }, { quoted: msg });
+  }
+};</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑨ Sessions -->
+    <div class="sset">
+      <div class="sset-label">🔗 Active Sessions</div>
+      <div class="sset-grid wide">
+        <div class="sc">
+          <div class="stbl-wrap">
+            <table class="stbl">
+              <thead><tr><th>#</th><th>Number</th><th>Status</th><th>Last Seen</th><th>Action</th></tr></thead>
+              <tbody id="sessions-tbody"><tr><td colspan="5" style="padding:16px;text-align:center;color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:11px"><span class="spin"></span></td></tr></tbody>
+            </table>
+          </div>
+          <div class="flex mt12">
+            <button class="sc-btn scb-r" onclick="loadSessions()">⟳ REFRESH</button>
+            <button class="sc-btn scb-ghost" onclick="connectAll()">⚡ CONNECT ALL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /settings-wrap -->
+</div><!-- /settings-overlay -->
+
+<!-- ══════════════════════════════════════
+  COIN OVERLAY
+══════════════════════════════════════ -->
+<div id="coin-overlay" onclick="if(event.target===this)closeCoin()">
+  <div class="coin-modal">
+    <div class="cm-head">
+      <span class="cm-icon">💰</span>
+      <div class="cm-title">COIN WALLET</div>
+      <div class="cm-sub">Earn · Claim · Collect</div>
+    </div>
+    <div class="cm-body">
+      <!-- welcome bonus -->
+      <div class="cm-welcome" id="cm-welcome" style="display:none">
+        <div class="cm-w-t">🎉 Welcome Bonus!</div>
+        <div class="cm-w-d">First time? Claim <strong>50 FREE Coins!</strong></div>
+        <button class="cm-w-btn" onclick="claimWelcome()">🎁 CLAIM 50 FREE COINS</button>
+      </div>
+      <!-- balance -->
+      <div class="cm-balance">
+        <div class="cm-bal-l">Your Balance</div>
+        <div class="cm-bal-n" id="cm-bal">0</div>
+        <div class="cm-bal-u">💰 COINS</div>
+      </div>
+      <!-- daily -->
+      <div class="cm-daily">
+        <div class="cm-d-info" id="cm-d-info">Claim your <strong>+10 coins</strong> daily!</div>
+        <button class="cm-d-btn" id="cm-d-btn" onclick="claimDaily()">🎁 CLAIM DAILY +10</button>
+        <div class="cm-timer" id="cm-timer"></div>
+      </div>
+      <!-- log -->
+      <div class="cm-log-lbl">Activity Log</div>
+      <div class="cm-log" id="cm-log"></div>
+    </div>
+    <div class="cm-foot">
+      <button class="cm-close" onclick="closeCoin()">✕ CLOSE</button>
+    </div>
   </div>
 </div>
 
-<!-- AUDIO -->
-<audio id="bgMusic" loop>
-  <source src="https://files.catbox.moe/zko0jc.mp3" type="audio/mp3">
-</audio>
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
 
-<!-- MUSIC BTN -->
-<div class="music-btn" onclick="toggleMusic()" id="musicBtn">
-  <i class="fas fa-play"></i>
+<!-- ══════════════════════════════════════
+  SETTINGS LOGIN MODAL
+══════════════════════════════════════ -->
+<div id="setlogin-overlay" onclick="if(event.target===this)closeSetLogin()">
+  <div class="slm">
+    <div class="slm-head">
+      <span class="slm-icon">⚙️</span>
+      <div class="slm-title">SETTINGS</div>
+      <div class="slm-subtitle">Login to manage your bot</div>
+    </div>
+
+    <!-- User badge (shown after login) -->
+    <div class="slm-user-badge" id="slm-user-badge" style="display:none">
+      <div class="sub-dot"></div>
+      <div>
+        <div class="sub-num" id="slm-badge-num">+94712345678</div>
+        <div class="sub-lbl" id="slm-badge-role">AUTHENTICATED</div>
+      </div>
+    </div>
+
+    <div class="slm-body">
+      <!-- Tabs -->
+      <div class="slm-tabs">
+        <button class="slm-tab active" id="stab-user" onclick="sTab('user')">👤 USER</button>
+        <button class="slm-tab" id="stab-admin" onclick="sTab('admin')">👑 ADMIN</button>
+      </div>
+
+      <!-- User login panel -->
+      <div class="slm-panel show" id="spanel-user">
+        <div class="slm-field">
+          <label>WhatsApp Number</label>
+          <input id="sl-num" type="tel" placeholder="94712345678" autocomplete="off">
+        </div>
+        <div class="slm-field">
+          <label>Session Password</label>
+          <div class="slm-pw-wrap">
+            <input id="sl-pw" type="password" placeholder="Your session password">
+            <button class="slm-eye" onclick="slEye('sl-pw',this)">👁</button>
+          </div>
+        </div>
+        <button class="slm-btn slm-btn-red" id="sl-btn" onclick="doSetLogin()">⚔ ACCESS SETTINGS</button>
+        <div class="slm-alert" id="sl-alert"></div>
+      </div>
+
+      <!-- Admin login panel -->
+      <div class="slm-panel" id="spanel-admin">
+        <div class="slm-field">
+          <label>WhatsApp Number (optional)</label>
+          <input id="sl-anum" type="tel" placeholder="94712345678">
+        </div>
+        <div class="slm-field">
+          <label>Admin Master Key</label>
+          <div class="slm-pw-wrap">
+            <input id="sl-akey" type="password" placeholder="Admin key">
+            <button class="slm-eye" onclick="slEye('sl-akey',this)">👁</button>
+          </div>
+        </div>
+        <button class="slm-btn slm-btn-purple" id="sl-abtn" onclick="doAdminSetLogin()">👑 ADMIN LOGIN</button>
+        <div class="slm-alert" id="sl-aalert"></div>
+      </div>
+
+      <!-- Enter settings (shown after successful login) -->
+      <button class="settings-enter-btn" id="sl-enter-btn" style="display:none" onclick="enterSettings()">
+        ⚙️ OPEN SETTINGS PANEL →
+      </button>
+
+    </div>
+  </div>
 </div>
 
-<!-- MAIN APP -->
-<div id="app">
-
-  <!-- HEADER -->
-  <header>
-    <div class="header-logo">
-      <div class="logo-circle">
-        <img src="https://i.ibb.co/8L0XDHPY/IMG-20260130-WA0036.jpg" alt="Samurai MD">
-        <div class="logo-ring"></div>
-        <div class="logo-ring2"></div>
-      </div>
-      <div>
-        <div class="brand-title">⚔️ DARK SAMURAI MD</div>
-        <div class="brand-sub">DEVELOPED BY KAVINDA DHANANJAYA</div>
-      </div>
-    </div>
-    <div class="header-status">
-      <div class="status-dot">ONLINE</div>
-      <div class="version-tag">v1.0.0</div>
-    </div>
-  </header>
-
-  <!-- MAIN -->
-  <main>
-
-    <!-- LEFT: COMMANDS -->
-    <div class="commands-section">
-
-      <div class="cmd-header">SAMURAI XMD COMMANDS</div>
-
-      <!-- MAIN -->
-      <div class="cmd-group">
-        <div class="cmd-group-title" onclick="toggleGroup(this)">
-          <span class="icon">🌸</span> MAIN COMMANDS
-          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
-        <div class="cmd-list">
-          <div class="cmd-item"><span class="cmd-emoji">🏠</span><span class="cmd-code">.menu</span><span class="cmd-desc">Main Menu</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">📜</span><span class="cmd-code">.main</span><span class="cmd-desc">Command List</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">⚡</span><span class="cmd-code">.ping</span><span class="cmd-desc">Bot Speed</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">💚</span><span class="cmd-code">.alive</span><span class="cmd-desc">Bot Status</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🔗</span><span class="cmd-code">.pair</span><span class="cmd-desc">Pairing Code</span></div>
-        </div>
-      </div>
-
-      <!-- DOWNLOADER -->
-      <div class="cmd-group">
-        <div class="cmd-group-title" onclick="toggleGroup(this)">
-          <span class="icon">🎵</span> DOWNLOADER
-          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
-        <div class="cmd-list">
-          <div class="cmd-item"><span class="cmd-emoji">🎶</span><span class="cmd-code">.song</span><span class="cmd-desc">YouTube MP3</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🎥</span><span class="cmd-code">.video</span><span class="cmd-desc">YouTube MP4</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">📘</span><span class="cmd-code">.fb</span><span class="cmd-desc">Facebook Video</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🎬</span><span class="cmd-code">.tiktok</span><span class="cmd-desc">TikTok No Watermark</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">⚡</span><span class="cmd-code">.tt</span><span class="cmd-desc">TikTok Short</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🔞</span><span class="cmd-code">.xnxx</span><span class="cmd-desc">Adult Video</span></div>
-        </div>
-      </div>
-
-      <!-- GROUP -->
-      <div class="cmd-group">
-        <div class="cmd-group-title" onclick="toggleGroup(this)">
-          <span class="icon">👥</span> GROUP & ADMIN
-          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
-        <div class="cmd-list">
-          <div class="cmd-item"><span class="cmd-emoji">📢</span><span class="cmd-code">.tagall</span><span class="cmd-desc">Mention All</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🆔</span><span class="cmd-code">.gjid</span><span class="cmd-desc">Group JID List</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">👑</span><span class="cmd-code">.admins</span><span class="cmd-desc">Admin List</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">➕</span><span class="cmd-code">.add</span><span class="cmd-desc">Add Admin</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">➖</span><span class="cmd-code">.deladd</span><span class="cmd-desc">Remove Admin</span></div>
-        </div>
-      </div>
-
-      <!-- TOOLS -->
-      <div class="cmd-group">
-        <div class="cmd-group-title" onclick="toggleGroup(this)">
-          <span class="icon">🛠️</span> TOOLS & INFO
-          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
-        <div class="cmd-list">
-          <div class="cmd-item"><span class="cmd-emoji">🧾</span><span class="cmd-code">.jid</span><span class="cmd-desc">Your JID</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🖼️</span><span class="cmd-code">.getdp</span><span class="cmd-desc">Get Profile Pic</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">📡</span><span class="cmd-code">.cid</span><span class="cmd-desc">Channel Info</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">💾</span><span class="cmd-code">.save</span><span class="cmd-desc">Save Status</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">📰</span><span class="cmd-code">.newslist</span><span class="cmd-desc">Newsletter List</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🚫</span><span class="cmd-code">.unfollow</span><span class="cmd-desc">Unfollow Channel</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🗑️</span><span class="cmd-code">.deleteme</span><span class="cmd-desc">Delete Session</span></div>
-        </div>
-      </div>
-
-      <!-- SETTINGS -->
-      <div class="cmd-group">
-        <div class="cmd-group-title" onclick="toggleGroup(this)">
-          <span class="icon">⚙️</span> SETTINGS
-          <i class="fas fa-chevron-down" style="margin-left:auto;font-size:10px;"></i>
-        </div>
-        <div class="cmd-list">
-          <div class="cmd-item"><span class="cmd-emoji">🖼️</span><span class="cmd-code">.setlogo</span><span class="cmd-desc">Set Logo</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">✏️</span><span class="cmd-code">.setbotname</span><span class="cmd-desc">Change Bot Name</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">📊</span><span class="cmd-code">.showconfig</span><span class="cmd-desc">Show Settings</span></div>
-          <div class="cmd-item"><span class="cmd-emoji">🔄</span><span class="cmd-code">.resetconfig</span><span class="cmd-desc">Reset Settings</span></div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- RIGHT: PAIR -->
-    <div class="pair-section">
-
-      <div>
-        <div class="section-label">⚔ AUTHENTICATION</div>
-        <div class="blade-divider"><span class="blade-divider-icon"><i class="fas fa-torii-gate"></i></span></div>
-      </div>
-
-      <div class="pair-card">
-        <div class="pair-title">Get Pairing Code</div>
-        <div class="pair-desc">Enter your WhatsApp number to generate a secure pairing code for DARK SAMURAI MD bot.</div>
-
-        <div class="input-wrap">
-          <div class="input-prefix">+</div>
-          <input type="number" id="number" class="pair-input" placeholder="94 76x xxx xxxx">
-        </div>
-
-        <button id="submit" class="pair-btn">
-          <i class="fas fa-key" style="margin-right:10px;"></i>Generate Pairing Code
-        </button>
-
-        <div id="pair-result"></div>
-      </div>
-
-      <!-- System Info -->
-      <div class="pair-card" style="padding:20px;">
-        <div class="section-label" style="margin-bottom:12px;">⚡ SYSTEM STATUS</div>
-        <div style="display:flex;flex-direction:column;gap:8px;font-family:'Share Tech Mono',monospace;font-size:11px;">
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
-            <span style="color:var(--muted);">BOT STATUS</span>
-            <span style="color:#00ff88;">● ACTIVE</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
-            <span style="color:var(--muted);">PLATFORM</span>
-            <span style="color:var(--gold);">HEROKU</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
-            <span style="color:var(--muted);">VERSION</span>
-            <span style="color:var(--text);">v1.0.0</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0;">
-            <span style="color:var(--muted);">DEVELOPER</span>
-            <span style="color:var(--crimson);">KAVINDA DHANANJAYA</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div>⚔ DARK SAMURAI MD · POWERED BY <span class="footer-brand">KAVIYA DHANANJAYA💫</span></div>
-    <div>ALL RIGHTS RESERVED © 2026</div>
-  </footer>
-
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
 <script>
-// ── KANJI BACKGROUND ──
-const kanji = ['侍','武','道','力','剣','戦','忍','魂','勝','闇','血','鬼'];
-const kanjiBg = document.getElementById('kanjiBg');
-for(let i = 0; i < 12; i++){
-  const el = document.createElement('span');
-  el.textContent = kanji[Math.floor(Math.random()*kanji.length)];
-  el.style.left = (Math.random()*100) + '%';
-  el.style.animationDuration = (15 + Math.random()*20) + 's';
-  el.style.animationDelay = (Math.random()*20) + 's';
-  el.style.fontSize = (60 + Math.random()*80) + 'px';
-  kanjiBg.appendChild(el);
-}
-
-// ── EMBERS ──
-const embersCont = document.getElementById('embers');
-function spawnEmber(){
-  const e = document.createElement('div');
-  e.className = 'ember';
-  e.style.left = (Math.random()*100) + '%';
-  e.style.setProperty('--dx', (Math.random()*80-40)+'px');
-  const dur = 4 + Math.random()*6;
-  e.style.animationDuration = dur+'s';
-  e.style.animationDelay = (Math.random()*3)+'s';
-  e.style.width = e.style.height = (1+Math.random()*3)+'px';
-  embersCont.appendChild(e);
-  setTimeout(() => e.remove(), (dur+3)*1000);
-}
-setInterval(spawnEmber, 300);
-
-// ── MUSIC ──
-const music = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-let musicStarted = false;
-
-function toggleMusic(){
-  if(music.paused){
-    music.play();
-    musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
-  } else {
-    music.pause();
-    musicBtn.innerHTML = '<i class="fas fa-play"></i>';
+// ════ SNOW ════
+(()=>{
+  const cv=document.getElementById('snow'),cx=cv.getContext('2d');
+  let W,H,fl=[],w=0,wt=0,wc=0;
+  const rsz=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
+  function uw(){wc--;if(wc<=0){wt=(Math.random()-.5)*1.1;wc=~~(Math.random()*250+80);}w+=(wt-w)*.006;}
+  function cr6(x,y,r,a){
+    cx.save();cx.globalAlpha=a;cx.translate(x,y);cx.strokeStyle='rgba(210,230,255,1)';cx.lineWidth=r*.17;
+    for(let i=0;i<6;i++){cx.save();cx.rotate(Math.PI/3*i);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-r);cx.stroke();
+    const b=r*.44;cx.beginPath();cx.moveTo(0,-b);cx.lineTo(r*.24,-b-r*.2);cx.moveTo(0,-b);cx.lineTo(-r*.24,-b-r*.2);cx.stroke();cx.restore();}
+    cx.beginPath();cx.arc(0,0,r*.16,0,Math.PI*2);cx.fillStyle='rgba(230,245,255,1)';cx.fill();cx.restore();
   }
+  function Fl(){
+    this.tp=Math.random()<.12?'x':'o';
+    this.rs=function(t){
+      this.x=Math.random()*W;this.y=t?-Math.random()*60:Math.random()*H;
+      this.sz=this.tp==='x'?Math.random()*5+4:Math.random()*3+.8;
+      this.sp=Math.random()*.85+.3;this.dr=(Math.random()-.5)*.4;
+      this.op=Math.random()*.5+.15;this.wb=Math.random()*Math.PI*2;
+      this.wa=Math.random()*.65+.2;this.ws=Math.random()*.022+.005;
+      this.sw=Math.random()*Math.PI*2;this.ss=Math.random()*.005+.002;
+    };this.rs(false);
+  }
+  function ini(){rsz();const N=Math.min(~~(W*H/5500),220);fl=[];for(let i=0;i<N;i++){const f=new Fl();fl.push(f);}}
+  function drw(){
+    cx.clearRect(0,0,W,H);uw();
+    fl.forEach(f=>{
+      f.wb+=f.ws;f.sw+=f.ss;
+      f.x+=f.dr+w+Math.sin(f.wb)*f.wa+Math.cos(f.sw)*.25;
+      f.y+=f.sp+Math.abs(w)*.1;
+      if(f.y>H+20||f.x<-40||f.x>W+40)f.rs(true);
+      if(f.tp==='x'&&f.sz>5){cr6(f.x,f.y,f.sz,f.op);}
+      else{
+        cx.save();
+        const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.sz*2.3);
+        g.addColorStop(0,`rgba(210,235,255,${f.op*.25})`);g.addColorStop(1,'rgba(200,225,255,0)');
+        cx.beginPath();cx.arc(f.x,f.y,f.sz*2.3,0,Math.PI*2);cx.fillStyle=g;cx.fill();
+        cx.beginPath();cx.arc(f.x,f.y,f.sz,0,Math.PI*2);cx.fillStyle=`rgba(225,242,255,${f.op})`;cx.fill();
+        if(f.sz>1.8){cx.beginPath();cx.arc(f.x,f.y,f.sz*.36,0,Math.PI*2);cx.fillStyle=`rgba(255,255,255,${Math.min(1,f.op*1.25)})`;cx.fill();}
+        cx.restore();
+      }
+    });requestAnimationFrame(drw);
+  }
+  window.addEventListener('resize',ini);ini();drw();
+})();
+
+// ════ STATE ════
+const S={num:'',pw:'',isAdmin:false,adminKey:''};
+
+// ════ TOAST ════
+let _tt;
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className=`toast t-${type} show`;
+  clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),3400);
 }
 
-document.body.addEventListener('click', () => {
-  if(!musicStarted){
-    music.play().then(() => {
-      musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
-    }).catch(()=>{});
-    musicStarted = true;
-  }
-}, { once: true });
+// ════ API ════
+const api=(url,opt={})=>fetch(url,{
+  headers:{'Content-Type':'application/json',...(opt.headers||{})},
+  body:opt.body?JSON.stringify(opt.body):undefined,...opt
+}).then(r=>r.json()).catch(e=>({ok:false,error:e.message}));
 
-// ── COPY ──
-async function copyCode(code){
-  try {
-    await navigator.clipboard.writeText(code);
-    const btn = document.querySelector('.copy-btn');
-    btn.textContent = '✓ COPIED';
-    btn.style.background = '#00ff88';
-    btn.style.borderColor = '#00ff88';
-    btn.style.color = '#000';
-    setTimeout(()=>{
-      btn.textContent = 'COPY CODE';
-      btn.style.background = '';
-      btn.style.borderColor = '';
-      btn.style.color = '';
-    }, 2000);
-  } catch(e){
-    alert('Copy failed');
-  }
+// ════ EYE TOGGLE ════
+function toggleEye(id,btn){
+  const el=document.getElementById(id);
+  el.type=el.type==='password'?'text':'password';
+  btn.textContent=el.type==='password'?'👁':'🙈';
 }
 
-// ── PAIR ──
-document.getElementById('submit').addEventListener('click', async (e) => {
-  e.preventDefault();
-  const numberEl = document.getElementById('number');
-  const result   = document.getElementById('pair-result');
-  let number = (numberEl.value || '').replace(/[^0-9]/g,'');
+// ════ SC ALERT ════
+function sa(id,msg,type){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.textContent=msg;el.className='sc-alert '+type;
+  clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent='';el.className='sc-alert';},5000);
+}
+function ia(id,msg,type){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=msg;el.className='inline-alert ia-'+type;el.style.display='block';
+  clearTimeout(el._t);el._t=setTimeout(()=>{el.style.display='none';},5000);
+}
 
-  if(!number){
-    result.innerHTML = '<div class="msg-error">⚠ Enter your number first</div>';
+// ════ GATE TABS ════
+function showPair(){
+  document.getElementById('pair-section').style.display='block';
+  document.getElementById('login-section').style.display='none';
+  document.getElementById('tog-pair').classList.add('on');
+  document.getElementById('tog-dash').classList.remove('on');
+}
+function showLogin(){
+  document.getElementById('pair-section').style.display='none';
+  document.getElementById('login-section').style.display='block';
+  document.getElementById('tog-pair').classList.remove('on');
+  document.getElementById('tog-dash').classList.add('on');
+}
+function showAdminLogin(){
+  document.getElementById('admin-key-section').style.display='block';
+}
+
+// ════ PAIR ════
+function pairMsg(t,c){const el=document.getElementById('pair-msg');el.textContent=t;el.style.color=c;el.style.display='block';}
+async function doPair(){
+  const num=document.getElementById('pair-num').value.trim().replace(/\D/g,'');
+  if(!num||num.length<7){pairMsg('Enter a valid number (e.g. 94712345678)','var(--red2)');return;}
+  const btn=document.getElementById('pair-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span>  REQUESTING...';
+  pairMsg('Requesting pairing code…','var(--cyan)');
+  const r=await api('/?number='+num);
+  btn.disabled=false;btn.innerHTML='🚀 GET PAIRING CODE NOW';
+  if(r.code){
+    document.getElementById('otp-digits').textContent=r.code;
+    document.getElementById('otp-card').style.display='block';
+    pairMsg('✅ Code ready! Enter it in WhatsApp within 60 seconds.','var(--green)');
+    addCoins(5,'📱 Bot Paired');toast('✅ Pairing code generated! +5 coins 💰','ok');
+  }else if(r.status==='already_connected'){pairMsg('⚡ Already connected! Go to Dashboard.','var(--cyan)');}
+  else{pairMsg(r.error||'Failed — is server running?','var(--red2)');}
+}
+
+// ════ GATE DASHBOARD LOGIN (separate from settings login) ════
+async function doLogin(){
+  const num=document.getElementById('l-num').value.trim().replace(/\D/g,'');
+  const pw=document.getElementById('l-pw').value.trim();
+  if(!num||!pw){glAlert('l-alert','Enter number and password','var(--red2)');return;}
+  glAlert('l-alert','<span class="spin"></span> Verifying…','var(--cyan)');
+  const r=await api('/api/verify-password',{method:'POST',body:{number:num,password:pw}});
+  if(r.ok){
+    S.num=num;S.pw=pw;S.isAdmin=false;
+    enterSettings();
+    toast('✅ Logged in!','ok');
+  }else{glAlert('l-alert',r.error||'Wrong number or password','var(--red2)');}
+}
+async function doAdminLogin(){
+  const num=document.getElementById('l-num').value.trim().replace(/\D/g,'');
+  const key=document.getElementById('l-akey').value.trim();
+  if(!key){glAlert('a-alert','Enter admin key','var(--red2)');return;}
+  glAlert('a-alert','<span class="spin"></span> Checking…','var(--cyan)');
+  const r=await api('/api/admin-auth',{method:'POST',body:{key}});
+  if(r.ok){
+    S.num=num||'admin';S.pw='';S.isAdmin=true;S.adminKey=key;
+    enterSettings();loadAdmins();
+    toast('👑 Admin access granted!','gold');
+  }else{glAlert('a-alert','Invalid admin key','var(--red2)');}
+}
+function glAlert(id,msg,color){
+  const el=document.getElementById(id);
+  el.innerHTML=msg;el.style.color=color;el.style.display='block';
+  clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',5000);
+}
+
+// ════ SETTINGS LOGIN FLOW ════
+
+function openSettings(){
+  // If already logged in → go straight to settings panel
+  if(S.num){
+    enterSettings();
     return;
   }
-  if(number.length < 10){
-    result.innerHTML = '<div class="msg-error">⚠ Invalid number format</div>';
-    return;
-  }
+  // Otherwise show login modal
+  document.getElementById('setlogin-overlay').classList.add('open');
+  // Reset to user tab
+  sTab('user');
+  document.getElementById('sl-enter-btn').style.display='none';
+  document.getElementById('slm-user-badge').style.display='none';
+}
 
-  result.innerHTML = `<div class="msg-loading"><i class="fas fa-spinner fa-spin"></i> &nbsp;GENERATING PAIRING CODE...</div>`;
+function closeSetLogin(){
+  document.getElementById('setlogin-overlay').classList.remove('open');
+}
 
-  try {
-    const { data } = await axios(`/code?number=${number}`);
-    const code = data.code || 'ERROR';
-    result.innerHTML = `
-      <div class="code-display">
-        <div class="code-label">YOUR PAIRING CODE</div>
-        <div class="code-value">${code}</div>
-        <button class="copy-btn" onclick="copyCode('${code}')">COPY CODE</button>
-      </div>`;
-  } catch(err){
-    result.innerHTML = '<div class="msg-error">✕ SERVER ERROR — PLEASE TRY AGAIN</div>';
+function sTab(t){
+  ['user','admin'].forEach(id=>{
+    document.getElementById('stab-'+id).classList.toggle('active',id===t);
+    document.getElementById('spanel-'+id).classList.toggle('show',id===t);
+  });
+}
+
+function slEye(id,btn){
+  const el=document.getElementById(id);
+  el.type=el.type==='password'?'text':'password';
+  btn.textContent=el.type==='password'?'👁':'🙈';
+}
+
+function slAlert(id,msg,color){
+  const el=document.getElementById(id);
+  el.innerHTML=msg;el.style.color=color;
+  clearTimeout(el._t);el._t=setTimeout(()=>{el.innerHTML='';},5000);
+}
+
+async function doSetLogin(){
+  const num=document.getElementById('sl-num').value.trim().replace(/\D/g,'');
+  const pw=document.getElementById('sl-pw').value.trim();
+  if(!num||!pw){slAlert('sl-alert','Enter number and password','var(--red2)');return;}
+  const btn=document.getElementById('sl-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span> Verifying…';
+  slAlert('sl-alert','Checking credentials…','var(--cyan)');
+  const r=await api('/api/verify-password',{method:'POST',body:{number:num,password:pw}});
+  btn.disabled=false;btn.innerHTML='⚔ ACCESS SETTINGS';
+  if(r.ok){
+    S.num=num;S.pw=pw;S.isAdmin=false;S.adminKey='';
+    // Show user badge
+    document.getElementById('slm-badge-num').textContent='+'+num;
+    document.getElementById('slm-badge-role').textContent='✅ AUTHENTICATED';
+    document.getElementById('slm-user-badge').style.display='flex';
+    document.getElementById('sl-enter-btn').style.display='flex';
+    slAlert('sl-alert','✅ Login successful!','var(--green)');
+    toast('✅ Logged in successfully!','ok');
+  }else{
+    slAlert('sl-alert',r.error||'Wrong number or password','var(--red2)');
   }
+}
+
+async function doAdminSetLogin(){
+  const num=document.getElementById('sl-anum').value.trim().replace(/\D/g,'');
+  const key=document.getElementById('sl-akey').value.trim();
+  if(!key){slAlert('sl-aalert','Enter admin key','var(--red2)');return;}
+  const btn=document.getElementById('sl-abtn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span> Checking…';
+  slAlert('sl-aalert','Verifying admin key…','var(--cyan)');
+  const r=await api('/api/admin-auth',{method:'POST',body:{key}});
+  btn.disabled=false;btn.innerHTML='👑 ADMIN LOGIN';
+  if(r.ok){
+    S.num=num||'admin';S.pw='';S.isAdmin=true;S.adminKey=key;
+    document.getElementById('slm-badge-num').textContent=num?'+'+num:'👑 ADMIN';
+    document.getElementById('slm-badge-role').textContent='👑 ADMIN ACCESS';
+    document.getElementById('slm-user-badge').style.display='flex';
+    document.getElementById('sl-enter-btn').style.display='flex';
+    slAlert('sl-aalert','✅ Admin access granted!','var(--green)');
+    toast('👑 Admin access granted!','gold');
+  }else{
+    slAlert('sl-aalert','Invalid admin key','var(--red2)');
+  }
+}
+
+function enterSettings(){
+  // Close login modal
+  document.getElementById('setlogin-overlay').classList.remove('open');
+  // Open settings panel
+  document.getElementById('settings-overlay').classList.add('open');
+  // Update user strip in settings
+  document.getElementById('sw-user-num').textContent = S.isAdmin ? '👑 ADMIN' : '+'+S.num;
+  document.getElementById('sw-user-role').textContent = S.isAdmin ? 'ADMIN ACCESS' : 'AUTHENTICATED USER';
+  if(S.isAdmin) document.getElementById('admins-section').style.display='block';
+  // Load all data
+  loadCfg();loadPlugins();loadNl();loadSessions();
+  if(S.isAdmin) loadAdmins();
+}
+
+function doLogout(){
+  S.num='';S.pw='';S.isAdmin=false;S.adminKey='';
+  document.getElementById('settings-overlay').classList.remove('open');
+  document.getElementById('setlogin-overlay').classList.remove('open');
+  document.getElementById('sl-num').value='';
+  document.getElementById('sl-pw').value='';
+  document.getElementById('sl-enter-btn').style.display='none';
+  document.getElementById('slm-user-badge').style.display='none';
+  document.getElementById('admins-section').style.display='none';
+  toast('👋 Logged out','info');
+}
+
+function closeSettings(){
+  document.getElementById('settings-overlay').classList.remove('open');
+}
+
+// ════ SETTINGS — BOT NAME / LOGO ════
+async function saveSetting(key,inputId,alertId){
+  const val=document.getElementById(inputId).value.trim();
+  if(!val){sa(alertId,'Enter a value','err');return;}
+  if(!S.num){sa(alertId,'Login to dashboard first','err');toast('Login to save settings','err');return;}
+  const q=S.isAdmin?`?adminKey=${S.adminKey}`:`?password=${encodeURIComponent(S.pw)}`;
+  const r=await api(`/api/settings/set${q}`,{method:'POST',body:{number:S.num,[key]:val}});
+  if(r.ok){sa(alertId,'✅ Saved!','ok');toast('✅ Setting saved!','ok');}
+  else{sa(alertId,r.error||'Failed','err');}
+}
+
+function previewLogo(){
+  const url=document.getElementById('s-logo').value.trim();
+  if(!url){return;}
+  const img=document.getElementById('logo-prev');
+  img.src=url;img.style.display='block';
+  img.onerror=()=>{img.style.display='none';sa('a-logo','❌ Could not load image','err');}
+}
+
+// ════ MODE ════
+let selM='poll';
+function selMode(el){
+  selM=el.dataset.m;
+  document.querySelectorAll('.mode-opt').forEach(m=>m.classList.remove('sel'));
+  el.classList.add('sel');
+}
+async function saveMode(){
+  if(!S.num){sa('a-mode','Login first','err');return;}
+  const q=S.isAdmin?`?adminKey=${S.adminKey}`:`?password=${encodeURIComponent(S.pw)}`;
+  const r=await api(`/api/settings/set${q}`,{method:'POST',body:{number:S.num,responseMode:selM}});
+  if(r.ok){sa('a-mode',`✅ Mode set to ${selM.toUpperCase()}!`,'ok');toast(`✅ Mode: ${selM.toUpperCase()}`,'ok');}
+  else sa('a-mode',r.error||'Failed','err');
+}
+
+// ════ TOGGLE SAVE ════
+async function saveToggle(key,el){
+  if(!S.num){el.checked=!el.checked;toast('Login to save settings','err');return;}
+  const q=S.isAdmin?`?adminKey=${S.adminKey}`:`?password=${encodeURIComponent(S.pw)}`;
+  await api(`/api/settings/set${q}`,{method:'POST',body:{number:S.num,[key]:el.checked?'true':'false'}});
+  toast(`${key}: ${el.checked?'ON':'OFF'}`,'info');
+}
+
+// ════ CONFIG DISPLAY ════
+async function loadCfg(){
+  const el=document.getElementById('cfg-display');
+  el.innerHTML='<span class="spin"></span> Loading...';
+  if(!S.num){el.innerHTML='<span style="color:var(--text3);font-size:11px">Login to view config</span>';return;}
+  const q=S.isAdmin?`?number=${S.num}&adminKey=${S.adminKey}`:`?number=${S.num}&password=${encodeURIComponent(S.pw)}`;
+  const r=await api('/api/settings'+q);
+  if(!r.ok){el.innerHTML='<span style="color:var(--red2)">'+r.error+'</span>';return;}
+  const cfg=r.settings||{};
+  el.innerHTML=`
+    <div class="cfg-row"><span class="cfg-key">SESSION</span><span class="cfg-val gold">+${S.num}</span></div>
+    <div class="cfg-row"><span class="cfg-key">BOT NAME</span><span class="cfg-val">${cfg.botName||'SAMURAI XMD'}</span></div>
+    <div class="cfg-row"><span class="cfg-key">MODE</span><span class="cfg-val cyan">${(cfg.responseMode||'poll').toUpperCase()}</span></div>
+    <div class="cfg-row"><span class="cfg-key">LOGO</span><span class="cfg-val" style="font-size:10px">${cfg.logo?'Custom ✅':'Default'}</span></div>
+    <div class="cfg-row"><span class="cfg-key">AUTO VIEW</span><span class="cfg-val green">${cfg.autoViewStatus||'true'}</span></div>
+    <div class="cfg-row"><span class="cfg-key">AUTO LIKE</span><span class="cfg-val green">${cfg.autoLikeStatus||'true'}</span></div>
+    <div class="cfg-row"><span class="cfg-key">RECORDING</span><span class="cfg-val">${cfg.autoRecording||'false'}</span></div>
+    <div class="cfg-row"><span class="cfg-key">ACCESS</span><span class="cfg-val ${S.isAdmin?'gold':'green'}">${S.isAdmin?'ADMIN':'USER'}</span></div>
+  `;
+  // Update toggles
+  if(cfg.autoViewStatus)document.getElementById('tog-viewstatus').checked=cfg.autoViewStatus==='true';
+  if(cfg.autoLikeStatus)document.getElementById('tog-likestatus').checked=cfg.autoLikeStatus==='true';
+  if(cfg.autoRecording)document.getElementById('tog-recording').checked=cfg.autoRecording==='true';
+  if(cfg.responseMode){
+    selM=cfg.responseMode;
+    document.querySelectorAll('.mode-opt').forEach(m=>{m.classList.toggle('sel',m.dataset.m===cfg.responseMode);});
+  }
+  // Update name/logo fields
+  if(cfg.botName)document.getElementById('s-name').value=cfg.botName;
+  if(cfg.logo)document.getElementById('s-logo').value=cfg.logo;
+}
+async function resetCfg(){
+  if(!confirm('Reset all settings to default?'))return;
+  if(!S.num){toast('Login first','err');return;}
+  const q=S.isAdmin?`?adminKey=${S.adminKey}`:`?password=${encodeURIComponent(S.pw)}`;
+  const r=await api(`/api/settings/reset${q}`,{method:'POST',body:{number:S.num}});
+  if(r.ok){toast('✅ Settings reset!','ok');loadCfg();}
+  else toast(r.error||'Failed','err');
+}
+
+// ════ CHANGE PASSWORD ════
+async function changePw(){
+  const o=document.getElementById('pw-old').value.trim();
+  const n=document.getElementById('pw-new').value.trim();
+  const c=document.getElementById('pw-con').value.trim();
+  if(!n||!c){sa('a-pw','Fill all fields','err');return;}
+  if(n.length<6){sa('a-pw','Min 6 characters','err');return;}
+  if(n!==c){sa('a-pw','Passwords do not match','err');return;}
+  if(!S.num){sa('a-pw','Login first','err');return;}
+  const r=await api('/api/set-password',{method:'POST',body:{number:S.num,oldPassword:o,newPassword:n,...(S.isAdmin?{adminKey:S.adminKey}:{})}});
+  if(r.ok){
+    S.pw=n;sa('a-pw','✅ Password changed!','ok');
+    ['pw-old','pw-new','pw-con'].forEach(id=>document.getElementById(id).value='');
+    toast('✅ Password updated!','ok');
+  }else sa('a-pw',r.error||'Failed','err');
+}
+
+// ════ ADMINS ════
+async function loadAdmins(){
+  const tb=document.getElementById('admin-tbody');
+  const key=S.isAdmin?S.adminKey:S.pw;
+  const r=await api('/api/admins?adminKey='+encodeURIComponent(key));
+  if(!r.ok||!r.admins?.length){tb.innerHTML='<tr><td colspan="2" style="padding:14px;text-align:center;color:var(--text3);font-family:\'Share Tech Mono\',monospace;font-size:11px">No admins</td></tr>';return;}
+  tb.innerHTML=r.admins.map(j=>`<tr>
+    <td><span class="jid-tag">${j}</span></td>
+    <td><button class="sc-btn scb-ghost" style="color:var(--red2);margin:0;padding:5px 12px;font-size:8px" onclick="remAdmin('${j}')">REMOVE</button></td>
+  </tr>`).join('');
+}
+async function addAdmin(){
+  let jid=document.getElementById('admin-jid').value.trim();
+  if(!jid){ia('a-admin','Enter a number or JID','err');return;}
+  if(!jid.includes('@'))jid=jid.replace(/\D/g,'')+'@s.whatsapp.net';
+  const r=await api('/api/admins/add',{method:'POST',body:{jid,adminKey:S.isAdmin?S.adminKey:S.pw}});
+  if(r.ok){ia('a-admin','✅ Admin added!','ok');document.getElementById('admin-jid').value='';loadAdmins();}
+  else ia('a-admin',r.error||'Failed','err');
+}
+async function remAdmin(jid){
+  if(!confirm('Remove: '+jid+'?'))return;
+  const r=await api('/api/admins/remove',{method:'POST',body:{jid,adminKey:S.isAdmin?S.adminKey:S.pw}});
+  if(r.ok)loadAdmins();else toast(r.error||'Failed','err');
+}
+
+// ════ NEWSLETTERS ════
+async function loadNl(){
+  const tb=document.getElementById('nl-tbody');
+  const r=await api('/api/newsletters');
+  if(!r.ok||!r.list?.length){tb.innerHTML='<tr><td colspan="3" style="padding:14px;text-align:center;color:var(--text3);font-family:\'Share Tech Mono\',monospace;font-size:11px">None configured</td></tr>';return;}
+  tb.innerHTML=r.list.map(n=>`<tr>
+    <td class="nl-jid">${n.jid}</td>
+    <td>${(n.emojis||[]).join(' ')||'Default'}</td>
+    <td><button class="sc-btn scb-ghost" style="color:var(--red2);margin:0;padding:5px 12px;font-size:8px" onclick="remNl('${n.jid}')">REMOVE</button></td>
+  </tr>`).join('');
+}
+async function addNl(){
+  const jid=document.getElementById('nl-jid').value.trim();
+  const emojiStr=document.getElementById('nl-emojis').value.trim();
+  if(!jid){ia('a-nl','Enter channel JID','err');return;}
+  if(!jid.endsWith('@newsletter')){ia('a-nl','JID must end with @newsletter','err');return;}
+  const emojis=emojiStr?emojiStr.split(',').map(e=>e.trim()).filter(Boolean):[];
+  const r=await api('/newsletter/add',{method:'POST',body:{jid,emojis}});
+  if(r.status==='ok'){ia('a-nl','✅ Added!','ok');document.getElementById('nl-jid').value='';document.getElementById('nl-emojis').value='';loadNl();}
+  else ia('a-nl',r.error||'Failed','err');
+}
+async function remNl(jid){
+  if(!confirm('Remove '+jid+'?'))return;
+  const r=await api('/newsletter/remove',{method:'POST',body:{jid}});
+  if(r.status==='ok')loadNl();else toast(r.error||'Failed','err');
+}
+
+// ════ PLUGINS ════
+async function loadPlugins(){
+  const wrap=document.getElementById('plugin-list');
+  const r=await api('/api/plugins');
+  if(!r.ok||!r.plugins?.length){wrap.innerHTML='<div style="color:var(--text3);font-family:\'Share Tech Mono\',monospace;font-size:11px;padding:8px">No plugins installed.</div>';return;}
+  wrap.innerHTML=r.plugins.map(p=>`
+    <div class="plug-card">
+      <div>
+        <div class="plug-name">🔌 ${p.name}</div>
+        <div class="plug-cmds">${p.commands.map(c=>'.'+c).join('  ')}</div>
+        ${p.description?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${p.description}</div>`:''}
+      </div>
+      <span class="plug-count">${p.commands.length} CMD${p.commands.length>1?'S':''}</span>
+    </div>
+  `).join('');
+}
+
+// ════ SESSIONS ════
+async function loadSessions(){
+  const tb=document.getElementById('sessions-tbody');
+  const [active,sessions]=await Promise.all([api('/api/active'),api('/api/sessions')]);
+  const aSet=new Set(active.active||[]);
+  const docs=sessions.sessions||[];
+  if(!docs.length){tb.innerHTML='<tr><td colspan="5" style="padding:14px;text-align:center;color:var(--text3);font-family:\'Share Tech Mono\',monospace;font-size:11px">No sessions</td></tr>';return;}
+  tb.innerHTML=docs.map((d,i)=>{
+    const on=aSet.has(d.number);
+    const date=d.updatedAt?new Date(d.updatedAt).toLocaleString('en-GB',{timeZone:'Asia/Colombo'}):'—';
+    return `<tr>
+      <td style="color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:10px">${i+1}</td>
+      <td><span class="jid-tag">+${d.number}</span></td>
+      <td><span style="font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 8px;border-radius:100px;background:${on?'rgba(0,230,118,.1)':'rgba(232,0,29,.1)'};color:${on?'var(--green)':'var(--red2)'};">${on?'ONLINE':'OFFLINE'}</span></td>
+      <td style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2)">${date}</td>
+      <td><button class="sc-btn scb-ghost" style="color:var(--red2);margin:0;padding:5px 10px;font-size:7px" onclick="delSession('${d.number}')">DELETE</button></td>
+    </tr>`;
+  }).join('');
+}
+async function delSession(num){
+  if(!confirm('Delete session for +'+num+'?'))return;
+  const key=S.isAdmin?S.adminKey:S.pw;
+  const r=await api('/api/sessions/delete',{method:'POST',body:{number:num,adminKey:key}});
+  if(r.ok){toast('✅ Session deleted','ok');loadSessions();}
+  else toast(r.error||'Failed','err');
+}
+async function connectAll(){
+  const r=await api('/connect-all');
+  toast(r.status==='success'?'⚡ Connect all initiated!':r.error||'Failed','info');
+  loadSessions();
+}
+
+// ════ COIN SYSTEM ════
+const CK='smx_coins',DK='smx_daily',LK='smx_log',WK='smx_welcome';
+function getCoins(){return parseInt(localStorage.getItem(CK)||'0');}
+function saveCoins(v){localStorage.setItem(CK,String(v));}
+function addCoins(n,reason){saveCoins(getCoins()+n);pushLog(`+${n} ${reason}`);refreshCoin();}
+function pushLog(txt){
+  let logs=JSON.parse(localStorage.getItem(LK)||'[]');
+  const t=new Date();
+  const ts=t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0');
+  logs.unshift({txt,ts});if(logs.length>12)logs=logs.slice(0,12);
+  localStorage.setItem(LK,JSON.stringify(logs));
+}
+function renderLog(){
+  const logs=JSON.parse(localStorage.getItem(LK)||'[]');
+  const el=document.getElementById('cm-log');if(!el)return;
+  el.innerHTML=!logs.length
+    ?'<div style="padding:8px;font-family:\'Share Tech Mono\',monospace;font-size:10px;color:var(--text3)">No activity yet</div>'
+    :logs.map(l=>`<div class="cm-log-row"><span class="plus">${l.txt}</span><span class="ts">${l.ts}</span></div>`).join('');
+}
+function refreshCoin(){
+  const c=getCoins();
+  const el=document.getElementById('cm-bal');if(el)el.textContent=c.toLocaleString();
+}
+function checkWelcome(){
+  const el=document.getElementById('cm-welcome');if(!el)return;
+  el.style.display=localStorage.getItem(WK)?'none':'block';
+}
+function claimWelcome(){
+  if(localStorage.getItem(WK))return;
+  localStorage.setItem(WK,'1');
+  addCoins(50,'🎁 Welcome Bonus');
+  document.getElementById('cm-welcome').style.display='none';
+  toast('🎉 50 Coins claimed! Welcome!','gold');
+}
+const DAY=24*60*60*1000;
+function updateDailyUI(){
+  const btn=document.getElementById('cm-d-btn');
+  const info=document.getElementById('cm-d-info');
+  const timer=document.getElementById('cm-timer');
+  const rem=DAY-(Date.now()-parseInt(localStorage.getItem(DK)||'0'));
+  if(rem<=0){
+    btn.disabled=false;btn.innerHTML='🎁 CLAIM DAILY +10';
+    info.innerHTML='Claim your <strong>+10 coins</strong> daily!';timer.textContent='';
+  }else{
+    btn.disabled=true;btn.innerHTML='⏳ CLAIMED';
+    const h=~~(rem/3600000),m=~~((rem%3600000)/60000),s=~~((rem%60000)/1000);
+    info.innerHTML=`Next in: <strong style="color:var(--cyan)">${h}h ${m}m ${s}s</strong>`;
+    timer.textContent='🌙 Come back tomorrow!';
+  }
+}
+function claimDaily(){
+  if(Date.now()-parseInt(localStorage.getItem(DK)||'0')<DAY)return;
+  localStorage.setItem(DK,String(Date.now()));
+  addCoins(10,'📅 Daily Reward');updateDailyUI();
+  toast('✅ +10 Daily coins!','ok');
+}
+setInterval(()=>{if(document.getElementById('coin-overlay').classList.contains('open'))updateDailyUI();},1000);
+function openCoin(){
+  document.getElementById('coin-overlay').classList.add('open');
+  checkWelcome();updateDailyUI();refreshCoin();renderLog();
+}
+function closeCoin(){document.getElementById('coin-overlay').classList.remove('open')}
+
+// ════ KEYBOARD ════
+document.addEventListener('DOMContentLoaded',()=>{
+  refreshCoin();
+  document.getElementById('pair-num').addEventListener('keydown',e=>{if(e.key==='Enter')doPair();});
+  document.getElementById('l-pw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSettings();closeCoin();}});
 });
-
-// ── COLLAPSIBLE GROUPS ──
-function toggleGroup(titleEl){
-  const list = titleEl.nextElementSibling;
-  const icon = titleEl.querySelector('.fa-chevron-down, .fa-chevron-up');
-  list.classList.toggle('collapsed');
-  if(icon){
-    icon.className = list.classList.contains('collapsed')
-      ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
-    icon.style.marginLeft = 'auto';
-    icon.style.fontSize = '10px';
-  }
-}
 </script>
 </body>
 </html>
